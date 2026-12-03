@@ -1,0 +1,3535 @@
+{
+  "_anleitung": "Neues Spiel hinzufügen: Einen bestehenden Eintrag in 'spiele' kopieren, eine neue eindeutige 'id' (nur Kleinbuchstaben, Zahlen, Bindestriche) vergeben und die Texte anpassen. 'kategorie' muss eine id aus 'kategorien' sein, 'material' ids aus 'material'. 'sauflevel': 1 = gemütlich, 2 = mittel, 3 = heftig. 'ort': drinnen, draussen oder beides. 'max' bei Spielern: 99 = beliebig viele. Optional: 'alias', 'icon', 'varianten', 'tipps', 'hilfsmittel' (wuerfel, karten, muenze, drehen, spieler, timer, aufgabe), 'handy' (id eines Handy-Modus aus handy.js, z. B. koenigsrunde, busfahrer, bombe), 'fragen' (ichhabnochnie, werwuerdeeher, wahrheitoderpflicht), 'afModus': 'getraenk' (wenn das Trinken selbst die Spielaufgabe ist). Für den Alkoholfrei-Schalter am besten so formulieren: 'trinkt 2 Schlücke', 'verteilt 3 Schlücke', 'trinkt sein Glas aus'.",
+  "version": 1,
+  "kategorien": [
+    {
+      "id": "handy",
+      "name": "Handy-Spiele",
+      "icon": "📱",
+      "farbe": "#7c83ff",
+      "beschreibung": "Direkt am Handy spielen – ohne Karten, Würfel oder sonstiges Material."
+    },
+    {
+      "id": "karten",
+      "name": "Kartenspiele",
+      "icon": "🃏",
+      "farbe": "#ff4d6d",
+      "beschreibung": "Ein Kartenspiel reicht für einen ganzen Abend."
+    },
+    {
+      "id": "wuerfel",
+      "name": "Würfelspiele",
+      "icon": "🎲",
+      "farbe": "#ff9f1c",
+      "beschreibung": "Bluffen, zocken, Glück haben."
+    },
+    {
+      "id": "ohne",
+      "name": "Ohne Material",
+      "icon": "💬",
+      "farbe": "#b15cff",
+      "beschreibung": "Nur ihr, eure Stimmen und eure Gläser."
+    },
+    {
+      "id": "becher",
+      "name": "Becher, Münze & Flasche",
+      "icon": "🥤",
+      "farbe": "#ffd23f",
+      "beschreibung": "Zielen, werfen, schnipsen."
+    },
+    {
+      "id": "outdoor",
+      "name": "Outdoor",
+      "icon": "🌳",
+      "farbe": "#3ddc84",
+      "beschreibung": "Für Wiese, Garten, Strand und Festival."
+    },
+    {
+      "id": "kneipe",
+      "name": "Kneipe & Unterwegs",
+      "icon": "🍻",
+      "farbe": "#38bdf8",
+      "beschreibung": "Bierdeckel, Fernseher, Tresen – alles wird zum Spiel."
+    }
+  ],
+  "material": [
+    {
+      "id": "nichts",
+      "name": "Nichts",
+      "icon": "🙌"
+    },
+    {
+      "id": "karten",
+      "name": "Karten",
+      "icon": "🃏"
+    },
+    {
+      "id": "wuerfel",
+      "name": "Würfel",
+      "icon": "🎲"
+    },
+    {
+      "id": "becher",
+      "name": "Becher",
+      "icon": "🥤"
+    },
+    {
+      "id": "muenze",
+      "name": "Münze",
+      "icon": "🪙"
+    },
+    {
+      "id": "flasche",
+      "name": "Flasche",
+      "icon": "🍾"
+    },
+    {
+      "id": "ball",
+      "name": "Ball",
+      "icon": "⚽"
+    },
+    {
+      "id": "bierdeckel",
+      "name": "Bierdeckel",
+      "icon": "🟤"
+    },
+    {
+      "id": "stift",
+      "name": "Stift & Zettel",
+      "icon": "📝"
+    },
+    {
+      "id": "tv",
+      "name": "TV / Musik",
+      "icon": "📺"
+    },
+    {
+      "id": "handy",
+      "name": "Handy",
+      "icon": "📱"
+    },
+    {
+      "id": "sonstiges",
+      "name": "Sonstiges",
+      "icon": "🧺"
+    }
+  ],
+  "spiele": [
+    {
+      "id": "busfahrer",
+      "name": "Busfahrer",
+      "icon": "🚌",
+      "kategorie": "karten",
+      "beschreibung": "Erst raten alle, dann muss einer allein die gefürchtete Busfahrt überstehen.",
+      "spieler": {
+        "min": 3,
+        "max": 10
+      },
+      "dauer": "30–60 Min.",
+      "material": [
+        "karten"
+      ],
+      "materialText": "Ein Poker- oder Rommé-Blatt (52 Karten), bei vielen Leuten zwei.",
+      "sauflevel": 3,
+      "ort": "drinnen",
+      "regeln": [
+        "Mischt das Blatt. Jeder bekommt nacheinander vier Karten – aber vor jeder Karte muss er eine Ansage machen.",
+        "Karte 1: Rot oder Schwarz? Erst ansagen, dann aufdecken.",
+        "Karte 2: Höher oder tiefer als deine erste Karte? Gleich hoch zählt als falsch.",
+        "Karte 3: Liegt sie zwischen deinen ersten beiden Karten oder außerhalb?",
+        "Karte 4: Welche Farbe – Herz, Karo, Pik oder Kreuz?",
+        "Jetzt baut der Geber eine verdeckte Pyramide aus zehn Karten (Reihen mit 4, 3, 2 und 1 Karte) und deckt sie Reihe für Reihe von unten auf.",
+        "Wer eine Karte mit gleichem Wert auf der Hand hat, legt sie auf die aufgedeckte Karte und verteilt Schlücke.",
+        "Wer am Ende die meisten Karten auf der Hand hat, wird Busfahrer. Bei Gleichstand fährt, wer die höhere Kartensumme hat.",
+        "Die Busfahrt: Neun Karten verdeckt in eine Reihe legen, die erste aufdecken. Der Busfahrer sagt für jede weitere Karte an, ob sie höher oder tiefer ist.",
+        "Liegt er falsch, wird die Reihe neu ausgelegt und die Fahrt beginnt von vorn. Wer alle neun schafft, ist erlöst."
+      ],
+      "trinkregeln": [
+        "Falsche Ansage in der Startphase: Karte 1 = 1 Schluck, Karte 2 = 2 Schlücke, Karte 3 = 3 Schlücke, Karte 4 = 4 Schlücke.",
+        "Pyramide: Wer ablegt, verteilt so viele Schlücke, wie die Reihe zählt – unterste Reihe 1, oberste Reihe 4.",
+        "Busfahrt: Bei jedem Fehler trinkt der Busfahrer so viele Schlücke, wie Karten in der Reihe schon offen liegen.",
+        "Gleich hoch ist bei jeder Ansage falsch."
+      ],
+      "varianten": [
+        "Kurzstrecke: Die Busfahrt hat nur fünf Karten – gut für den Anfang des Abends.",
+        "Fahrgemeinschaft: Bei Gleichstand fahren beide zusammen und wechseln sich mit den Ansagen ab.",
+        "Nachtbus: Nach drei gescheiterten Versuchen darf sich der Busfahrer einen Beifahrer aussuchen, der ab sofort mittrinkt."
+      ],
+      "tipps": [
+        "Klärt vorher, ob das Ass hoch oder niedrig ist.",
+        "Mit zwei Kartenstapeln muss für die Busfahrt nicht ständig neu gemischt werden."
+      ],
+      "handy": "busfahrer",
+      "hilfsmittel": [
+        "karten"
+      ]
+    },
+    {
+      "id": "koenigsrunde",
+      "name": "Königsrunde",
+      "alias": [
+        "Ring of Fire",
+        "Kings",
+        "Kings Cup"
+      ],
+      "icon": "👑",
+      "kategorie": "karten",
+      "beschreibung": "Jede Karte hat eine eigene Regel – und wer den vierten König zieht, hat ein Problem.",
+      "spieler": {
+        "min": 3,
+        "max": 12
+      },
+      "dauer": "30–60 Min.",
+      "material": [
+        "karten",
+        "becher"
+      ],
+      "materialText": "Ein Kartenspiel (52 Karten) und ein großes, leeres Glas als Königsbecher.",
+      "sauflevel": 3,
+      "ort": "drinnen",
+      "regeln": [
+        "Stellt den leeren Königsbecher in die Tischmitte und legt alle Karten verdeckt im Kreis darum.",
+        "Reihum zieht jeder eine Karte, zeigt sie allen und führt die passende Aktion aus.",
+        "Ass – Wasserfall: Alle fangen gleichzeitig an zu trinken. Du darfst erst aufhören, wenn die Person vor dir aufgehört hat.",
+        "2 – Du: Such dir jemanden aus, der trinkt.",
+        "3 – Ich: Du trinkst selbst.",
+        "4 – Boden: Alle berühren den Boden. Die langsamste Person verliert.",
+        "5 – Daumen: Bis zur nächsten 5 darfst du jederzeit heimlich deinen Daumen auf den Tisch legen. Wer es als Letztes merkt und nachmacht, verliert.",
+        "6 – Himmel: Alle zeigen nach oben. Die langsamste Person verliert.",
+        "7 – Kategorie: Nenne eine Kategorie (z. B. Automarken). Reihum muss jeder etwas Passendes sagen. Wer stockt oder wiederholt, verliert.",
+        "8 – Partner: Wähle einen Trinkpartner. Bis jemand die nächste 8 zieht, trinkt er immer mit, wenn du trinkst.",
+        "9 – Reim: Sag ein Wort. Reihum wird gereimt, bis jemand nichts mehr findet.",
+        "10 – Fragenmeister: Bis zur nächsten 10 verliert jeder, der dir eine Frage beantwortet.",
+        "Bube – Regel: Stell eine neue Regel auf, die bis Spielende gilt (z. B. kein Vorname, nur mit links trinken).",
+        "Dame – Ich hab noch nie: Sag einen „Ich hab noch nie …“-Satz. Alle, die es schon getan haben, verlieren.",
+        "König – Königsbecher: Kipp einen Schluck aus deinem Glas in den Königsbecher."
+      ],
+      "trinkregeln": [
+        "Wer bei einer Aktion verliert, trinkt 2 Schlücke.",
+        "Wer gegen eine Bube-Regel verstößt, trinkt einen Schluck.",
+        "Wer den vierten König zieht, trinkt den Königsbecher aus.",
+        "Wer beim Ziehen den Kreis unterbricht (also eine Lücke zwischen die Karten macht), trinkt 3 Schlücke."
+      ],
+      "varianten": [
+        "Sanfte Krone: Statt Königsbecher-Mix trinkt der vierte König einfach 5 Schlücke aus dem eigenen Glas.",
+        "Eigene Regeln: Legt vor dem Spiel zusammen fest, welche Karte was bedeutet – Hauptsache, alle kennen die Liste."
+      ],
+      "tipps": [
+        "Die Kartenregeln am besten einmal laut vorlesen, bevor es losgeht – oder dieses Spiel einfach offen lassen.",
+        "Für „Ich hab noch nie“ hat die App einen Kartenmodus mit fertigen Sätzen."
+      ],
+      "handy": "koenigsrunde",
+      "hilfsmittel": [
+        "karten"
+      ]
+    },
+    {
+      "id": "maexchen",
+      "name": "Mäxchen",
+      "alias": [
+        "Meiern",
+        "Meier",
+        "Mäxle"
+      ],
+      "icon": "🤥",
+      "kategorie": "wuerfel",
+      "beschreibung": "Würfeln, heimlich gucken, frech lügen – wer beim Bluffen auffliegt, trinkt.",
+      "spieler": {
+        "min": 3,
+        "max": 10
+      },
+      "dauer": "15–45 Min.",
+      "material": [
+        "wuerfel",
+        "becher",
+        "bierdeckel"
+      ],
+      "materialText": "2 Würfel, ein Würfelbecher und ein Bierdeckel – oder die Würfel-Funktion der App im Verdeckt-Modus.",
+      "sauflevel": 2,
+      "ort": "drinnen",
+      "hilfsmittel": [
+        "wuerfel"
+      ],
+      "regeln": [
+        "Gewertet wird immer die höhere Zahl zuerst: Eine 3 und eine 5 ergeben 53.",
+        "Rangfolge von hoch nach niedrig: Mäxchen (21) ist der höchste Wurf, danach die Päsche von 66 bis 11, danach alle anderen Würfe von 65 abwärts bis 31.",
+        "Wer dran ist, würfelt verdeckt unter dem Becher, schaut heimlich nach und sagt einen Wert an.",
+        "Die Ansage muss höher sein als die vorherige. Ob sie stimmt, ist deine Sache – du darfst lügen.",
+        "Die nächste Person entscheidet: Glauben oder aufdecken?",
+        "Glaubt sie, übernimmt sie den Becher ungesehen, würfelt neu und muss die alte Ansage übertreffen.",
+        "Deckt sie auf und die Ansage war gelogen, verliert der Lügner. Stimmte die Ansage (oder lag sogar etwas Besseres drunter), verliert der Aufdecker.",
+        "Nach jedem Aufdecken beginnt die verlierende Person eine neue Runde von ganz unten."
+      ],
+      "trinkregeln": [
+        "Beim Lügen erwischt: 2 Schlücke.",
+        "Zu Unrecht angezweifelt: Der Zweifler trinkt 2 Schlücke.",
+        "Ging es um ein angesagtes Mäxchen, gilt alles doppelt: 4 Schlücke.",
+        "Wer aus Versehen die Würfel zeigt, trinkt einen Schluck und würfelt neu."
+      ],
+      "varianten": [
+        "Mäxchen für alle: Liegt unter dem Becher wirklich ein Mäxchen, trinken alle anderen einen Schluck.",
+        "Weitergeben: Statt neu zu würfeln, darfst du den Becher ungesehen weiterreichen und eine höhere Zahl behaupten.",
+        "Leben-Modus: Jeder hat drei Leben (Bierdeckel). Wer alle verloren hat, trinkt sein Glas aus und ist raus."
+      ],
+      "tipps": [
+        "Die App hat einen „Verdeckt würfeln“-Schalter: Handy würfeln lassen, heimlich antippen, Handy weitergeben.",
+        "Wer immer lügt, fliegt auf. Wer nie lügt, auch."
+      ]
+    },
+    {
+      "id": "schocken",
+      "name": "Schocken",
+      "icon": "🎲",
+      "kategorie": "wuerfel",
+      "beschreibung": "Drei Würfel, drei Versuche, ein Ziel: den schwächsten Wurf der Runde vermeiden.",
+      "spieler": {
+        "min": 2,
+        "max": 8
+      },
+      "dauer": "20–60 Min.",
+      "material": [
+        "wuerfel",
+        "becher"
+      ],
+      "materialText": "3 Würfel und ein Würfelbecher (oder die Würfel-Funktion der App mit 3 Würfeln).",
+      "sauflevel": 2,
+      "ort": "drinnen",
+      "hilfsmittel": [
+        "wuerfel"
+      ],
+      "regeln": [
+        "Jeder hat pro Runde bis zu drei Würfe. Nach jedem Wurf darfst du beliebig viele Würfel liegen lassen und den Rest neu würfeln.",
+        "Wer die Runde beginnt, legt fest, wie viele Würfe es gibt: Hört er schon nach einem Wurf auf, dürfen alle anderen auch nur einmal würfeln.",
+        "Zwei liegen gelassene Sechsen dürfen in eine Eins umgedreht werden.",
+        "Rangfolge der Würfe, von stark nach schwach: Schock aus (1-1-1), Schock (1-1 plus eine andere Zahl, z. B. Schock 5), Pasch aus drei gleichen Zahlen (6-6-6 bis 2-2-2), Straße (drei aufeinanderfolgende Zahlen), alles andere als Zahl – höchste Ziffer zuerst gelesen, also 6-4-2 = 642.",
+        "Sind alle durch, verliert der schwächste Wurf der Runde. Bei Gleichstand verliert, wer später dran war.",
+        "Wer verliert, beginnt die nächste Runde."
+      ],
+      "trinkregeln": [
+        "Der Verlierer trinkt je nach bestem Wurf der Runde: Zahl = 1 Schluck, Straße = 2 Schlücke, Pasch = 3 Schlücke.",
+        "Bei einem Schock trinkt der Verlierer so viele Schlücke, wie die dritte Zahl zeigt (Schock 4 = 4 Schlücke).",
+        "Schock aus: Der Verlierer trinkt sein Glas aus.",
+        "Wer einen Würfel vom Tisch fallen lässt, trinkt einen Schluck."
+      ],
+      "varianten": [
+        "Mit Deckeln: Statt sofort zu trinken, sammelt der Verlierer Bierdeckel (Zahl 1, Straße 2, Pasch 3, Schock X = X). Wer zuerst 13 hat, trinkt 5 Schlücke und alle fangen von vorn an."
+      ],
+      "tipps": [
+        "Mit der App einfach 3 Würfel einstellen und Würfel antippen, um sie liegen zu lassen."
+      ]
+    },
+    {
+      "id": "ichhabnochnie",
+      "name": "Ich hab noch nie",
+      "alias": [
+        "Never Have I Ever"
+      ],
+      "icon": "🙊",
+      "kategorie": "ohne",
+      "beschreibung": "Geständnisse ohne Worte: Wer es schon getan hat, muss trinken.",
+      "spieler": {
+        "min": 3,
+        "max": 99
+      },
+      "dauer": "20–60 Min.",
+      "material": [
+        "nichts"
+      ],
+      "materialText": "Nichts – oder den Kartenmodus der App mit über 60 fertigen Sätzen.",
+      "sauflevel": 2,
+      "ort": "beides",
+      "fragen": "ichhabnochnie",
+      "regeln": [
+        "Setzt euch so, dass alle einander sehen können.",
+        "Reihum beginnt jemand einen Satz mit „Ich hab noch nie …“ und ergänzt etwas, das er selbst noch nie gemacht hat.",
+        "Alle, die es schon getan haben, trinken – ehrlich sein ist Ehrensache.",
+        "Nachfragen ist ausdrücklich erlaubt. Antworten auch, aber kein Muss.",
+        "Dann ist die nächste Person dran."
+      ],
+      "trinkregeln": [
+        "Wer es schon getan hat, trinkt einen Schluck.",
+        "Hat es niemand getan, trinkt die Person, die den Satz gesagt hat.",
+        "Ist man der oder die Einzige, gibt es die Wahl: Geschichte erzählen oder 2 Schlücke trinken."
+      ],
+      "varianten": [
+        "Zehn Finger: Alle halten zehn Finger hoch und klappen für jedes „schon gemacht“ einen ein. Wer keinen mehr hat, trinkt sein Glas aus und alle fangen neu an.",
+        "Themenrunde: Jede Runde hat ein Thema – Urlaub, Arbeit, Peinliches, Essen."
+      ],
+      "tipps": [
+        "Startet harmlos und steigert euch – und lasst jedem die Freiheit, eine Frage auszulassen."
+      ]
+    },
+    {
+      "id": "buzz",
+      "name": "Buzz",
+      "icon": "🔢",
+      "kategorie": "ohne",
+      "beschreibung": "Zählen kann jeder – bis die Sieben ins Spiel kommt.",
+      "spieler": {
+        "min": 3,
+        "max": 15
+      },
+      "dauer": "10–20 Min.",
+      "material": [
+        "nichts"
+      ],
+      "sauflevel": 1,
+      "ort": "beides",
+      "regeln": [
+        "Reihum wird laut gezählt: eins, zwei, drei …",
+        "Statt jeder Zahl, die durch 7 teilbar ist oder eine 7 enthält (7, 14, 17, 21, 27 …), wird „Buzz“ gesagt.",
+        "Nach jedem „Buzz“ dreht sich die Richtung um.",
+        "Wer sich verzählt, zu lange zögert, „Buzz“ an der falschen Stelle sagt oder die Richtung verpennt, hat verloren.",
+        "Danach geht es wieder bei 1 los – die verlierende Person beginnt."
+      ],
+      "trinkregeln": [
+        "Fehler: 1 Schluck.",
+        "Wer über 50 hinaus einen Fehler macht, trinkt 2 Schlücke – so viel Pech muss bestraft werden.",
+        "Schafft die Runde fehlerfrei die 77, dürfen alle zusammen einen Schluck auf sich trinken."
+      ],
+      "varianten": [
+        "Tempo: Wer länger als drei Sekunden braucht, hat verloren.",
+        "Schwierige Zahl: Nehmt statt der 7 eine andere Zahl, z. B. die 3 oder die 4."
+      ],
+      "tipps": [
+        "Den Rhythmus beim Zählen klatschen – dann wird's schneller und lustiger."
+      ]
+    },
+    {
+      "id": "bierpong",
+      "name": "Bierpong",
+      "alias": [
+        "Beer Pong"
+      ],
+      "icon": "🏓",
+      "kategorie": "becher",
+      "beschreibung": "Der Klassiker: Tischtennisball in die gegnerischen Becher werfen.",
+      "spieler": {
+        "min": 2,
+        "max": 4
+      },
+      "dauer": "15–30 Min. pro Partie",
+      "material": [
+        "becher",
+        "ball"
+      ],
+      "materialText": "20 Partybecher, 2–3 Tischtennisbälle, ein langer Tisch und ein Becher Wasser zum Ballwaschen.",
+      "sauflevel": 2,
+      "ort": "beides",
+      "afModus": "getraenk",
+      "regeln": [
+        "Zwei Teams (je 1–2 Leute) stehen an den Stirnseiten des Tisches. Jedes Team stellt zehn Becher als Dreieck (4-3-2-1) an seine Tischkante.",
+        "Füllt jeden Becher etwa zu einem Viertel.",
+        "Abwechselnd werfen die Teams. Bei Zweierteams wirft jeder einmal, dann ist das andere Team dran.",
+        "Beim Wurf muss der Ellbogen hinter der Tischkante bleiben.",
+        "Ein getroffener Becher wird vom gegnerischen Team getrunken und vom Tisch genommen.",
+        "Ein Aufsetzer (Ball springt einmal auf dem Tisch auf) zählt für zwei Becher – darf aber abgewehrt werden. Direkte Würfe dürfen nicht abgewehrt werden.",
+        "Treffen beide Spieler eines Teams in einer Runde, bekommt das Team die Bälle zurück und wirft noch einmal.",
+        "Jedes Team darf zweimal pro Partie verlangen, dass die restlichen Becher wieder zu einer kompakten Form zusammengestellt werden.",
+        "Wer zuerst alle gegnerischen Becher getroffen hat, gewinnt. Das Verliererteam bekommt aber noch einen Rettungswurf: Treffen sie, geht es in die Verlängerung mit je drei Bechern."
+      ],
+      "trinkregeln": [
+        "Getroffener Becher: Das gegnerische Team trinkt ihn aus.",
+        "Am Ende trinkt das Verliererteam alle Becher, die beim Gewinner noch stehen.",
+        "Wer daneben wirft und dabei einen eigenen Becher umstößt, trinkt diesen Becher."
+      ],
+      "varianten": [
+        "Insel: Einmal pro Spiel darfst du einen einzelnen, freistehenden Becher ansagen. Triffst du ihn, zählt er doppelt.",
+        "Wasserpong: Die Becher mit Wasser füllen, getrunken wird nur aus dem eigenen Glas – deutlich entspannter."
+      ],
+      "tipps": [
+        "Bälle zwischendurch im Wasserbecher abspülen.",
+        "Lieber wenig in die Becher füllen – der Abend ist lang."
+      ]
+    },
+    {
+      "id": "flunkyball",
+      "name": "Flunkyball",
+      "icon": "🥫",
+      "kategorie": "outdoor",
+      "beschreibung": "Zwei Teams, eine Flasche in der Mitte – getroffen wird, getrunken wird, gerannt wird.",
+      "spieler": {
+        "min": 4,
+        "max": 16
+      },
+      "dauer": "15–30 Min.",
+      "material": [
+        "ball",
+        "flasche"
+      ],
+      "materialText": "Eine leere Plastikflasche (etwas Wasser rein, damit sie steht), ein Ball und pro Person ein volles, geschlossenes Getränk.",
+      "sauflevel": 3,
+      "ort": "draussen",
+      "afModus": "getraenk",
+      "regeln": [
+        "Bildet zwei gleich große Teams. Sie stellen sich in zwei Linien im Abstand von 8–10 Metern gegenüber.",
+        "Genau in der Mitte steht die Zielflasche. Jeder stellt sein ungeöffnetes Getränk vor sich auf den Boden.",
+        "Die Teams werfen abwechselnd mit dem Ball auf die Flasche – pro Runde ein Wurf, die Werfer wechseln reihum.",
+        "Fällt die Flasche um, darf der Werfer sein Getränk öffnen und trinken – und zwar so lange, bis das andere Team den Ball geholt, die Flasche wieder aufgestellt hat und alle wieder hinter ihrer Linie stehen. Dann ruft das Team laut „Stopp!“.",
+        "Ab dem zweiten Treffer trinken bei einem Treffer alle Leute des werfenden Teams gleichzeitig.",
+        "Wer sein Getränk leer hat, zeigt es dem Gegner (umgedreht über dem Kopf). Gewonnen hat das Team, bei dem zuerst alle leer sind."
+      ],
+      "trinkregeln": [
+        "Getrunken wird nur, wenn die Flasche gefallen ist – und nur bis zum „Stopp!“.",
+        "Wer außerhalb der erlaubten Zeit trinkt, bekommt ein zusätzliches Strafgetränk, das ebenfalls leer werden muss.",
+        "Wer sein eigenes Getränk umstößt, trinkt einen extra Schluck aus dem Teamvorrat.",
+        "Das Verliererteam trinkt ihr restliches Getränk ganz normal aus – ohne Eile."
+      ],
+      "varianten": [
+        "Kleine Dosen: Mit kleinen Dosen oder halbvollen Bechern spielen – das Spiel dauert gleich lang, ist aber gemütlicher."
+      ],
+      "tipps": [
+        "Ein weicher Ball schont Zielflasche und Schienbeine.",
+        "Bei Sonne gehört eine Flasche Wasser in die Mitte für alle."
+      ]
+    },
+    {
+      "id": "deckelfangen",
+      "name": "Deckelfangen",
+      "icon": "🫳",
+      "kategorie": "kneipe",
+      "beschreibung": "Bierdeckel von der Tischkante schnippen und in der Luft fangen – mit jedem Mal einer mehr.",
+      "spieler": {
+        "min": 2,
+        "max": 10
+      },
+      "dauer": "10–20 Min.",
+      "material": [
+        "bierdeckel"
+      ],
+      "materialText": "Ein Stapel Bierdeckel (mindestens 15).",
+      "sauflevel": 1,
+      "ort": "drinnen",
+      "regeln": [
+        "Leg einen Bierdeckel so an die Tischkante, dass er etwa zur Hälfte übersteht.",
+        "Schnipp ihn mit dem Handrücken von unten hoch und fang ihn in der Luft mit derselben Hand.",
+        "Schaffst du es, bist du in der nächsten Runde mit einem Deckel mehr dran: zwei, drei, vier … übereinander.",
+        "Fällt ein Deckel runter, bleibst du in der nächsten Runde bei deiner Zahl.",
+        "Wer zuerst zehn Deckel auf einmal fängt, ist Deckelmeister."
+      ],
+      "trinkregeln": [
+        "Daneben gegriffen: Trinke so viele Schlücke, wie Deckel auf dem Boden liegen (höchstens 3).",
+        "Alle Deckel gefangen: Verteile so viele Schlücke, wie du Deckel in der Hand hast, geteilt durch zwei (aufgerundet).",
+        "Der Deckelmeister darf eine Regel für den Rest des Abends aufstellen."
+      ],
+      "varianten": [
+        "Linke Hand: Jede dritte Runde wird mit der schwächeren Hand gespielt.",
+        "Turmbau: Gefangene Deckel werden auf einen gemeinsamen Turm gelegt. Wer ihn umwirft, trinkt 3 Schlücke."
+      ],
+      "tipps": [
+        "Saubere, trockene Deckel fliegen deutlich besser. Bitte vorher die Bedienung fragen, ob ihr einen Stapel haben dürft."
+      ]
+    },
+    {
+      "id": "filmabend",
+      "name": "Filmabend-Regeln",
+      "icon": "🎬",
+      "kategorie": "kneipe",
+      "beschreibung": "Jeder Film wird zum Spiel, wenn bei bekannten Klischees getrunken wird.",
+      "spieler": {
+        "min": 2,
+        "max": 20
+      },
+      "dauer": "Filmlänge",
+      "material": [
+        "tv"
+      ],
+      "materialText": "Ein Film, eine Serie und eine Couch.",
+      "sauflevel": 1,
+      "ort": "drinnen",
+      "regeln": [
+        "Sucht einen Film aus – je mehr Klischees, desto besser (Actionfilme, Liebeskomödien und Horror eignen sich prima).",
+        "Lest vor dem Start die Trinkregeln vor. Wählt je nach Laune 4–6 Regeln aus, sonst wird's zu viel.",
+        "Jede Person bekommt zusätzlich eine Lieblingsfigur zugeteilt (auslosen geht auch mit der „Wer ist dran?“-Funktion).",
+        "Wer eine Regel bemerkt, ruft laut „Prost!“ – alle, die es betrifft, trinken.",
+        "Pausen gibt es nur gemeinsam. Wer zum Kühlschrank geht, bekommt ein Update, was er verpasst hat."
+      ],
+      "trinkregeln": [
+        "Jemand sagt den Titel des Films: 1 Schluck für alle.",
+        "Ein Handy hat genau im falschen Moment keinen Empfang: 1 Schluck.",
+        "Der Bösewicht erklärt seinen Plan, statt einfach zu handeln: 2 Schlücke.",
+        "Ein Auto springt im entscheidenden Moment nicht an: 1 Schluck.",
+        "Jemand sagt „Wir müssen reden.“: 1 Schluck.",
+        "Explosion, vor der jemand lässig wegläuft: 2 Schlücke.",
+        "Deine Figur ist im Bild und spricht: 1 Schluck. Deine Figur stirbt: Glas austrinken – sorry."
+      ],
+      "varianten": [
+        "Serienabend: Gleiche Regeln, aber pro Folge nur zwei ausgewählte Regeln.",
+        "Eigene Liste: Jede Person darf vor dem Film eine Regel selbst erfinden."
+      ],
+      "tipps": [
+        "Bei einem Actionfilm lieber nur 3–4 Regeln wählen. Ihr werdet uns danken."
+      ]
+    },
+    {
+      "id": "pyramide",
+      "name": "Pyramide",
+      "icon": "🔺",
+      "kategorie": "karten",
+      "beschreibung": "Eine Kartenpyramide wird aufgedeckt – und wer passende Karten hat, verteilt (oder blufft).",
+      "spieler": {
+        "min": 3,
+        "max": 10
+      },
+      "dauer": "20–40 Min.",
+      "material": [
+        "karten"
+      ],
+      "materialText": "Ein Kartenspiel mit 52 Karten.",
+      "sauflevel": 2,
+      "ort": "drinnen",
+      "regeln": [
+        "Jeder bekommt vier Karten, schaut sie sich gut an und legt sie dann verdeckt vor sich ab.",
+        "Mit den restlichen Karten baut der Geber eine verdeckte Pyramide: fünf Reihen mit 5, 4, 3, 2 und 1 Karte.",
+        "Die Karten werden einzeln aufgedeckt, Reihe für Reihe von unten nach oben.",
+        "Nach jeder aufgedeckten Karte darf jeder behaupten, eine Karte mit dem gleichen Wert vor sich liegen zu haben – egal, ob das stimmt.",
+        "Wer behauptet, schickt eine andere Person zum Trinken. Diese darf glauben oder „Zeig her!“ rufen.",
+        "Bei „Zeig her!“ muss die passende Karte aufgedeckt werden. Danach wird sie durch eine neue verdeckte Karte ersetzt – die man sich wieder merken muss.",
+        "Wenn die Pyramide komplett aufgedeckt ist, deckt jeder seine vier Karten auf. Wer sie noch alle richtig benennen kann, darf zum Abschluss 5 Schlücke verteilen."
+      ],
+      "trinkregeln": [
+        "Reihe 1 (unten) = 1 Schluck, Reihe 2 = 2, Reihe 3 = 3, Reihe 4 = 4, Spitze = 5 Schlücke.",
+        "Geglaubt: Die angesprochene Person trinkt die Schlücke der Reihe.",
+        "„Zeig her!“ und es war gelogen: Der Bluffer trinkt doppelt.",
+        "„Zeig her!“ und es stimmte: Der Zweifler trinkt doppelt."
+      ],
+      "varianten": [
+        "Spitze für alle: Bei der obersten Karte trinken alle, die keine passende Karte haben, einen Schluck."
+      ],
+      "tipps": [
+        "Ein gutes Gedächtnis ist hier mehr wert als Glück – und es lässt mit der Zeit spürbar nach."
+      ],
+      "hilfsmittel": [
+        "karten"
+      ]
+    },
+    {
+      "id": "maumau",
+      "name": "Mau-Mau mit Trinkregeln",
+      "alias": [
+        "Mau Mau"
+      ],
+      "icon": "🂡",
+      "kategorie": "karten",
+      "beschreibung": "Der Kinderspiel-Klassiker – nur dass jede Sonderkarte jetzt Folgen hat.",
+      "spieler": {
+        "min": 2,
+        "max": 6
+      },
+      "dauer": "15–40 Min.",
+      "material": [
+        "karten"
+      ],
+      "materialText": "Ein Skatblatt (32 Karten), ab fünf Leuten zwei Blätter.",
+      "sauflevel": 2,
+      "ort": "drinnen",
+      "regeln": [
+        "Jeder bekommt fünf Karten. Eine Karte wird offen in die Mitte gelegt, der Rest ist der Ziehstapel.",
+        "Reihum wird eine Karte gleicher Farbe oder gleichen Werts auf die offene Karte gelegt. Wer nicht kann oder will, zieht eine Karte.",
+        "7: Die nächste Person muss zwei Karten ziehen – außer sie legt selbst eine 7, dann zieht die übernächste vier, und so weiter.",
+        "8: Die nächste Person setzt aus.",
+        "Bube: Darf auf alles gelegt werden. Wer ihn legt, wünscht sich eine Farbe.",
+        "Wer die vorletzte Karte ablegt, muss „Mau“ sagen. Wer die letzte ablegt, sagt „Mau-Mau“ und hat gewonnen."
+      ],
+      "trinkregeln": [
+        "Für jede Karte, die du wegen einer 7 ziehen musst, trinkst du einen Schluck.",
+        "Wer wegen einer 8 aussetzt, trinkt einen Schluck.",
+        "Wer einen Buben legt, verteilt 2 Schlücke.",
+        "„Mau“ vergessen: 3 Schlücke und zwei Strafkarten.",
+        "Am Ende trinkt jeder so viele Schlücke, wie er noch Karten auf der Hand hat (höchstens 5)."
+      ],
+      "varianten": [
+        "Ass-Tausch: Wer ein Ass legt, tauscht mit einer beliebigen Person die Getränke – nur kurz für einen Schluck.",
+        "9 dreht: Mit einer 9 wechselt die Spielrichtung, wer sie legt, verteilt einen Schluck."
+      ]
+    },
+    {
+      "id": "schwimmen",
+      "name": "Schwimmen",
+      "alias": [
+        "31",
+        "Einunddreißig",
+        "Schnauz"
+      ],
+      "icon": "🏊",
+      "kategorie": "karten",
+      "beschreibung": "Drei Karten, möglichst 31 Punkte in einer Farbe – wer zu oft verliert, geht baden.",
+      "spieler": {
+        "min": 3,
+        "max": 9
+      },
+      "dauer": "20–45 Min.",
+      "material": [
+        "karten"
+      ],
+      "materialText": "Ein Skatblatt (32 Karten) und drei Münzen oder Bierdeckel pro Person als Leben.",
+      "sauflevel": 2,
+      "ort": "drinnen",
+      "regeln": [
+        "Jeder bekommt drei Karten und drei Leben (Münzen oder Bierdeckel). Drei Karten liegen offen in der Mitte.",
+        "Punkte: Ass = 11, Bild = 10, Zahlen = Augenwert. Es zählen nur Karten der gleichen Farbe zusammen. Höchstes: 31 (Ass plus zwei Zehnerkarten einer Farbe).",
+        "Drei gleiche Karten (z. B. drei Damen) zählen 30,5 Punkte.",
+        "Wer dran ist, tauscht eine Karte mit der Mitte, tauscht alle drei auf einmal, schiebt (passt) oder klopft.",
+        "Klopfen heißt: Jeder andere ist noch genau einmal dran, dann wird aufgedeckt.",
+        "Wer 31 auf der Hand hat, deckt sofort auf und die Runde endet.",
+        "Die Person mit den wenigsten Punkten verliert ein Leben. Wer kein Leben mehr hat, „schwimmt“ – und fliegt bei der nächsten Niederlage raus."
+      ],
+      "trinkregeln": [
+        "Wer eine Runde verliert, trinkt 2 Schlücke.",
+        "Wer schwimmt, trinkt bei jedem eigenen Zug einen Schluck.",
+        "Wer mit 31 aufdeckt, verteilt 5 Schlücke.",
+        "Wer klopft und trotzdem verliert, trinkt doppelt."
+      ],
+      "tipps": [
+        "Schieben alle einmal hintereinander, wird die Mitte komplett ausgetauscht."
+      ]
+    },
+    {
+      "id": "arschloch",
+      "name": "Arschloch",
+      "alias": [
+        "Präsident",
+        "Bettler und König"
+      ],
+      "icon": "🎩",
+      "kategorie": "karten",
+      "beschreibung": "Eine Rangordnung, die jede Runde neu ausgespielt wird – oben wird verteilt, unten wird getrunken.",
+      "spieler": {
+        "min": 4,
+        "max": 8
+      },
+      "dauer": "30–60 Min.",
+      "material": [
+        "karten"
+      ],
+      "materialText": "Ein Kartenspiel mit 52 Karten (bei 4–5 Leuten geht auch ein Skatblatt).",
+      "sauflevel": 2,
+      "ort": "drinnen",
+      "regeln": [
+        "Alle Karten werden komplett verteilt. Die Rangfolge ist 3 (niedrigste) bis Ass, die 2 ist die höchste Karte.",
+        "Wer anfängt, legt eine Karte oder mehrere gleiche (z. B. zwei Siebener) offen in die Mitte.",
+        "Die Nächsten müssen höher legen – und zwar genauso viele Karten. Wer nicht kann oder will, passt.",
+        "Passen alle, wird die Mitte weggelegt. Wer zuletzt gelegt hat, beginnt neu.",
+        "Wer zuerst keine Karten mehr hat, wird Präsident, dann folgen Vize, Bürger … und der Letzte ist das Arschloch.",
+        "Nächste Runde: Das Arschloch gibt dem Präsidenten seine zwei besten Karten und bekommt zwei beliebige zurück. Der Vize tauscht genauso eine Karte mit dem Vorletzten.",
+        "Das Arschloch mischt, verteilt und räumt auf."
+      ],
+      "trinkregeln": [
+        "Der Präsident darf jederzeit jemandem einen Schluck geben (maximal einmal pro Stich).",
+        "Das Arschloch trinkt immer mit, wenn der Präsident trinkt.",
+        "Wer passen muss, trinkt einen Schluck.",
+        "Wer eine 2 legt, verteilt 2 Schlücke."
+      ],
+      "varianten": [
+        "Revolution: Wer vier gleiche Karten auf einmal legt, dreht die Rangfolge um, bis die Mitte abgeräumt wird."
+      ],
+      "tipps": [
+        "Ein lustiger Hut für den Präsidenten macht das Spiel sofort doppelt so gut."
+      ]
+    },
+    {
+      "id": "hoehertiefer",
+      "name": "Höher oder Tiefer",
+      "icon": "↕️",
+      "kategorie": "karten",
+      "beschreibung": "Eine Karte, eine Frage: Kommt jetzt eine höhere oder eine tiefere?",
+      "spieler": {
+        "min": 2,
+        "max": 12
+      },
+      "dauer": "10–30 Min.",
+      "material": [
+        "karten"
+      ],
+      "materialText": "Ein beliebiges Kartenspiel.",
+      "sauflevel": 1,
+      "ort": "beides",
+      "regeln": [
+        "Der Stapel liegt verdeckt in der Mitte, die oberste Karte wird aufgedeckt.",
+        "Wer dran ist, tippt: Ist die nächste Karte höher oder tiefer?",
+        "Karte aufdecken. Richtig getippt? Dann darfst du nochmal raten oder an die nächste Person weitergeben.",
+        "Falsch getippt: Du trinkst, und die nächste Person ist dran.",
+        "Die neue Karte bleibt jeweils oben liegen und ist der Vergleich für den nächsten Tipp."
+      ],
+      "trinkregeln": [
+        "Falsch getippt: Trinke so viele Schlücke, wie die Serie richtiger Tipps vor dir lang war (mindestens einen).",
+        "Gleich hoch: Alle trinken einen Schluck.",
+        "Wer drei richtige Tipps in Folge schafft und weitergibt, verteilt 3 Schlücke."
+      ],
+      "varianten": [
+        "Mutprobe: Wer nach drei richtigen Tipps weitermacht und bis fünf kommt, darf eine neue Regel aufstellen."
+      ],
+      "handy": "hoehertiefer",
+      "hilfsmittel": [
+        "karten"
+      ]
+    },
+    {
+      "id": "rotschwarz",
+      "name": "Rot oder Schwarz",
+      "icon": "🟥",
+      "kategorie": "karten",
+      "beschreibung": "Das einfachste Kartenspiel der Welt – perfekt, um warm zu werden.",
+      "spieler": {
+        "min": 2,
+        "max": 20
+      },
+      "dauer": "5–15 Min.",
+      "material": [
+        "karten"
+      ],
+      "materialText": "Ein beliebiges Kartenspiel.",
+      "sauflevel": 1,
+      "ort": "beides",
+      "regeln": [
+        "Eine Person ist Geber und hält den Stapel.",
+        "Reihum sagt jeder „Rot“ oder „Schwarz“, bevor der Geber die oberste Karte aufdeckt.",
+        "Richtig: Du verteilst einen Schluck. Falsch: Du trinkst einen.",
+        "Nach jeder Runde wechselt der Geber."
+      ],
+      "trinkregeln": [
+        "Falsch geraten: 1 Schluck.",
+        "Richtig geraten: 1 Schluck verteilen.",
+        "Kommt ein Ass, darf der Geber eine Mini-Regel für die nächsten fünf Karten festlegen."
+      ],
+      "varianten": [
+        "Farbe raten: Wer Herz, Karo, Pik oder Kreuz richtig tippt, verteilt 4 Schlücke – wer falsch liegt, trinkt nur einen."
+      ],
+      "handy": "rotschwarz",
+      "hilfsmittel": [
+        "karten"
+      ]
+    },
+    {
+      "id": "trinkmemory",
+      "name": "Trink-Memory",
+      "icon": "🧠",
+      "kategorie": "karten",
+      "beschreibung": "Paare finden wie früher – mit dem Unterschied, dass jedes Paar eine Belohnung hat.",
+      "spieler": {
+        "min": 2,
+        "max": 6
+      },
+      "dauer": "20–40 Min.",
+      "material": [
+        "karten"
+      ],
+      "materialText": "Ein Kartenspiel. Für eine kurze Partie nur die Karten 7 bis Ass verwenden.",
+      "sauflevel": 1,
+      "ort": "drinnen",
+      "regeln": [
+        "Alle Karten verdeckt in einem Raster auf dem Tisch verteilen.",
+        "Wer dran ist, deckt zwei Karten auf. Ist es ein Paar (gleicher Wert und gleiche Kartenfarbe: Rot oder Schwarz), darf er sie behalten und nochmal.",
+        "Kein Paar: Karten wieder umdrehen, die nächste Person ist dran.",
+        "Wenn alle Karten weg sind, gewinnt, wer die meisten Paare hat."
+      ],
+      "trinkregeln": [
+        "Paar gefunden: Verteile so viele Schlücke, wie dein Paar wert ist – Zahlenkarten 1, Bildkarten 2, Asse 3.",
+        "Eine Karte aufgedeckt, die schon mal offen lag, und trotzdem kein Paar: 1 Schluck.",
+        "Am Ende trinkt die Person mit den wenigsten Paaren 3 Schlücke."
+      ]
+    },
+    {
+      "id": "siebzehnundvier",
+      "name": "17 und 4",
+      "alias": [
+        "Black Jack",
+        "Einundzwanzig"
+      ],
+      "icon": "🃏",
+      "kategorie": "karten",
+      "beschreibung": "Möglichst nah an 21, ohne drüber – gesetzt wird in Schlücken.",
+      "spieler": {
+        "min": 2,
+        "max": 7
+      },
+      "dauer": "15–45 Min.",
+      "material": [
+        "karten"
+      ],
+      "materialText": "Ein Kartenspiel mit 52 Karten.",
+      "sauflevel": 2,
+      "ort": "drinnen",
+      "regeln": [
+        "Eine Person ist die Bank. Alle anderen setzen vor der Runde 1 bis 3 Schlücke.",
+        "Kartenwerte: 2–10 nach Augen, Bildkarten 10, Ass 1 oder 11 – wie es gerade besser passt.",
+        "Jeder bekommt zwei Karten offen, die Bank eine offen und eine verdeckt.",
+        "Reihum darf jeder weitere Karten verlangen („Karte!“) oder stehen bleiben. Über 21 heißt: verloren.",
+        "Zum Schluss deckt die Bank auf und muss bis mindestens 17 ziehen.",
+        "Wer näher an 21 ist als die Bank, gewinnt. Gleichstand gewinnt die Bank.",
+        "Nach fünf Runden wechselt die Bank."
+      ],
+      "trinkregeln": [
+        "Verloren: Du trinkst deinen Einsatz.",
+        "Gewonnen: Die Bank trinkt deinen Einsatz.",
+        "21 mit den ersten zwei Karten: Die Bank trinkt den doppelten Einsatz.",
+        "Über 21 gezogen: Einsatz plus einen Extra-Schluck für die Gier."
+      ],
+      "tipps": [
+        "Einsätze laut ansagen und nicht mehr als 3 Schlücke – sonst ist die Bank nach drei Runden erledigt."
+      ],
+      "hilfsmittel": [
+        "karten"
+      ]
+    },
+    {
+      "id": "mogeln",
+      "name": "Mogeln",
+      "alias": [
+        "Lügen",
+        "Ich zweifle",
+        "Bullshit"
+      ],
+      "icon": "🤞",
+      "kategorie": "karten",
+      "beschreibung": "Karten verdeckt ablegen und behaupten, was man will – bis jemand „Lüge!“ ruft.",
+      "spieler": {
+        "min": 3,
+        "max": 8
+      },
+      "dauer": "15–30 Min.",
+      "material": [
+        "karten"
+      ],
+      "materialText": "Ein Kartenspiel mit 52 Karten.",
+      "sauflevel": 2,
+      "ort": "drinnen",
+      "regeln": [
+        "Alle Karten werden verteilt.",
+        "Reihum werden Karten verdeckt auf einen Stapel gelegt, und zwar aufsteigend: Erst Asse, dann Zweien, dann Dreien … bis zum König, dann wieder von vorn.",
+        "Wer dran ist, legt eine bis vier Karten und sagt an, was es angeblich ist („Zwei Fünfen“). Lügen ist erlaubt.",
+        "Jeder darf „Lüge!“ rufen. Dann werden die zuletzt gelegten Karten aufgedeckt.",
+        "War es gelogen, nimmt der Lügner den ganzen Stapel auf. War es die Wahrheit, nimmt der Rufer den Stapel.",
+        "Wer zuerst alle Karten los ist, gewinnt."
+      ],
+      "trinkregeln": [
+        "Wer den Stapel aufnehmen muss, trinkt einen Schluck pro angefangene fünf Karten im Stapel.",
+        "Beim Lügen mit vier Karten auf einmal erwischt: 2 Extra-Schlücke.",
+        "Der Gewinner verteilt 5 Schlücke."
+      ],
+      "tipps": [
+        "Gute Lügner schauen beim Ablegen gelangweilt. Ganz schlechte grinsen."
+      ]
+    },
+    {
+      "id": "schnapp",
+      "name": "Schnapp!",
+      "alias": [
+        "Snap"
+      ],
+      "icon": "✋",
+      "kategorie": "karten",
+      "beschreibung": "Reaktionsspiel: Liegen zwei gleiche Karten aufeinander, haut die schnellste Hand drauf.",
+      "spieler": {
+        "min": 2,
+        "max": 6
+      },
+      "dauer": "10–20 Min.",
+      "material": [
+        "karten"
+      ],
+      "materialText": "Ein Kartenspiel mit 52 Karten.",
+      "sauflevel": 2,
+      "ort": "drinnen",
+      "regeln": [
+        "Alle Karten verdeckt verteilen. Jeder hält seinen Stapel, ohne reinzuschauen.",
+        "Reihum deckt jeder die oberste Karte auf und legt sie auf einen gemeinsamen Stapel in der Mitte.",
+        "Hat die neue Karte den gleichen Wert wie die darunter, schlagen alle so schnell wie möglich mit der flachen Hand auf den Stapel und rufen „Schnapp!“.",
+        "Die unterste Hand bekommt den Stapel und legt ihn unter ihre eigenen Karten.",
+        "Wer keine Karten mehr hat, ist raus. Wer am Ende alle hat, gewinnt."
+      ],
+      "trinkregeln": [
+        "Die langsamste Hand trinkt einen Schluck.",
+        "Fehlalarm (zugeschlagen, obwohl kein Paar liegt): 2 Schlücke und eine Karte in die Mitte.",
+        "Wer rausfliegt, trinkt 3 Schlücke und darf danach Schiedsrichter spielen."
+      ],
+      "tipps": [
+        "Ringe abnehmen – hier wird ordentlich zugelangt."
+      ]
+    },
+    {
+      "id": "pferderennen",
+      "name": "Pferderennen",
+      "icon": "🏇",
+      "kategorie": "karten",
+      "beschreibung": "Vier Asse rennen um die Wette – und ihr wettet mit euren Schlücken.",
+      "spieler": {
+        "min": 3,
+        "max": 20
+      },
+      "dauer": "10–15 Min. pro Rennen",
+      "material": [
+        "karten"
+      ],
+      "materialText": "Ein Kartenspiel mit 52 Karten.",
+      "sauflevel": 2,
+      "ort": "drinnen",
+      "regeln": [
+        "Die vier Asse sind die Pferde. Sie werden nebeneinander an eine Startlinie gelegt.",
+        "Sieben weitere Karten werden verdeckt als Rennstrecke im rechten Winkel dazu ausgelegt.",
+        "Vor dem Start setzt jeder 1 bis 5 Schlücke auf eine Farbe (Herz, Karo, Pik, Kreuz).",
+        "Der Buchmacher deckt den Stapel Karte für Karte auf. Die Farbe der aufgedeckten Karte zieht ihr Ass eine Position vor.",
+        "Sind alle Asse an einer Streckenkarte vorbei, wird diese aufgedeckt: Ihre Farbe muss einen Schritt zurück.",
+        "Das erste Ass, das über die siebte Karte hinauskommt, gewinnt."
+      ],
+      "trinkregeln": [
+        "Wer auf das Siegerpferd gesetzt hat, verteilt seinen doppelten Einsatz.",
+        "Wer auf das letzte Pferd gesetzt hat, trinkt seinen Einsatz.",
+        "Alle anderen trinken die Hälfte ihres Einsatzes (aufgerundet).",
+        "Der Buchmacher trinkt bei jedem Rückschritt einen Schluck."
+      ],
+      "tipps": [
+        "Feuert eure Pferde laut an. Das ändert nichts, macht aber alles besser."
+      ],
+      "handy": "pferderennen",
+      "hilfsmittel": [
+        "karten"
+      ]
+    },
+    {
+      "id": "neunfelder",
+      "name": "Neun Felder",
+      "alias": [
+        "Death Box",
+        "Todeskiste"
+      ],
+      "icon": "🔲",
+      "kategorie": "karten",
+      "beschreibung": "Neun offene Karten, eine Frage – höher oder tiefer? Erst wenn alle Felder blockiert sind, ist Schluss.",
+      "spieler": {
+        "min": 2,
+        "max": 10
+      },
+      "dauer": "15–30 Min.",
+      "material": [
+        "karten"
+      ],
+      "materialText": "Ein Kartenspiel mit 52 Karten.",
+      "sauflevel": 3,
+      "ort": "drinnen",
+      "regeln": [
+        "Lege neun Karten offen als 3×3-Quadrat aus.",
+        "Wer dran ist, wählt einen der neun Stapel und tippt, ob die nächste Karte vom Ziehstapel höher oder tiefer ist.",
+        "Die neue Karte wird auf den gewählten Stapel gelegt.",
+        "Richtig: Nächster Tipp, insgesamt drei richtige Tipps in Folge, dann geht das Spiel an die nächste Person.",
+        "Falsch: Du trinkst, der Stapel wird mit einer quer gelegten Karte gesperrt, die nächste Person ist dran.",
+        "Das Spiel endet, wenn alle neun Stapel gesperrt sind oder der Ziehstapel leer ist."
+      ],
+      "trinkregeln": [
+        "Falsch getippt: So viele Schlücke, wie Karten auf diesem Stapel liegen.",
+        "Gleich hoch: 2 Schlücke, egal was getippt wurde.",
+        "Wer den letzten Stapel sperrt, trinkt sein Glas aus."
+      ],
+      "tipps": [
+        "Stapel mit einer 2 oder einem Ass oben sind die sichersten – die mit einer 7 die gemeinsten."
+      ],
+      "hilfsmittel": [
+        "karten"
+      ]
+    },
+    {
+      "id": "elferraus",
+      "name": "Elfer raus",
+      "icon": "1️⃣",
+      "kategorie": "karten",
+      "beschreibung": "Alle Karten müssen in Reihen an die Elfen angelegt werden – wer festhängt, trinkt.",
+      "spieler": {
+        "min": 3,
+        "max": 6
+      },
+      "dauer": "15–30 Min.",
+      "material": [
+        "karten"
+      ],
+      "materialText": "Ein Kartenspiel mit 52 Karten, Bildkarten zählen als 11, 12, 13 (Bube, Dame, König), das Ass als 1.",
+      "sauflevel": 1,
+      "ort": "drinnen",
+      "regeln": [
+        "Alle Karten werden verteilt.",
+        "Wer eine 11 (Bube) hat, legt sie als Startkarte in die Mitte. Für jede Farbe entsteht so eine Reihe.",
+        "An jede Reihe darf nach oben und unten in der richtigen Reihenfolge angelegt werden: 10, 9, 8 … bis Ass und 12, 13.",
+        "Reihum legt jeder eine passende Karte. Wer nicht kann, passt.",
+        "Wer zuerst keine Karten mehr hat, gewinnt."
+      ],
+      "trinkregeln": [
+        "Passen: 1 Schluck.",
+        "Wer eine Reihe komplett abschließt (Ass oder König), verteilt 2 Schlücke.",
+        "Am Ende trinkt jeder einen Schluck pro drei Karten auf der Hand."
+      ]
+    },
+    {
+      "id": "pikass",
+      "name": "Pik-Ass-Roulette",
+      "icon": "♠️",
+      "kategorie": "karten",
+      "beschreibung": "Reihum Karten ziehen – irgendwann kommt das Pik-Ass, und dann wird's ernst.",
+      "spieler": {
+        "min": 3,
+        "max": 15
+      },
+      "dauer": "5–15 Min.",
+      "material": [
+        "karten"
+      ],
+      "materialText": "Ein Kartenspiel.",
+      "sauflevel": 2,
+      "ort": "beides",
+      "regeln": [
+        "Den Stapel gut mischen und in die Mitte legen.",
+        "Reihum zieht jeder eine Karte und deckt sie auf.",
+        "Rote Karten sind harmlos, schwarze Zahlenkarten auch.",
+        "Schwarze Bildkarten bringen eine kleine Strafe (siehe Trinkregeln).",
+        "Wer das Pik-Ass zieht, verliert die Runde. Danach neu mischen."
+      ],
+      "trinkregeln": [
+        "Schwarze Bildkarte: 1 Schluck.",
+        "Kreuz-Ass: Du darfst 3 Schlücke verteilen.",
+        "Pik-Ass: Trinke so viele Schlücke, wie Karten schon gezogen wurden, geteilt durch fünf (aufgerundet, höchstens 5)."
+      ],
+      "varianten": [
+        "Wer zuerst eine Herz-Dame zieht, ist bis zum Pik-Ass geschützt."
+      ],
+      "handy": "pikass",
+      "hilfsmittel": [
+        "karten"
+      ]
+    },
+    {
+      "id": "kartenkrieg",
+      "name": "Kartenkrieg",
+      "alias": [
+        "War"
+      ],
+      "icon": "⚔️",
+      "kategorie": "karten",
+      "beschreibung": "Höchste Karte gewinnt – bei Gleichstand gibt es Krieg.",
+      "spieler": {
+        "min": 2,
+        "max": 4
+      },
+      "dauer": "10–30 Min.",
+      "material": [
+        "karten"
+      ],
+      "materialText": "Ein Kartenspiel mit 52 Karten.",
+      "sauflevel": 1,
+      "ort": "beides",
+      "regeln": [
+        "Karten gleichmäßig verteilen, jeder hält seinen Stapel verdeckt.",
+        "Gleichzeitig deckt jeder seine oberste Karte auf. Die höchste Karte gewinnt alle aufgedeckten Karten.",
+        "Gleichstand: Krieg! Die Beteiligten legen drei Karten verdeckt und eine offen. Die höhere offene Karte gewinnt alles.",
+        "Wer keine Karten mehr hat, ist raus."
+      ],
+      "trinkregeln": [
+        "Wer einen Stich verliert, trinkt einen Schluck.",
+        "Wer einen Krieg verliert, trinkt 3 Schlücke.",
+        "Wer rausfliegt, trinkt 2 Schlücke und wird Kriegsberichterstatter."
+      ],
+      "tipps": [
+        "Gut als Duell zu zweit, wenn sonst niemand mehr Lust hat."
+      ],
+      "hilfsmittel": [
+        "karten"
+      ]
+    },
+    {
+      "id": "siebener",
+      "name": "Siebener",
+      "icon": "7️⃣",
+      "kategorie": "wuerfel",
+      "beschreibung": "Zwei Würfel, schnelle Runden: Die Sieben verteilt, der Pasch verteilt mehr, die Elf erwischt alle.",
+      "spieler": {
+        "min": 3,
+        "max": 12
+      },
+      "dauer": "10–30 Min.",
+      "material": [
+        "wuerfel"
+      ],
+      "materialText": "2 Würfel (oder die Würfel-Funktion der App).",
+      "sauflevel": 2,
+      "ort": "beides",
+      "hilfsmittel": [
+        "wuerfel"
+      ],
+      "regeln": [
+        "Reihum würfelt jeder einmal mit zwei Würfeln und zählt die Augen zusammen.",
+        "Summe 7: Du bestimmst eine Person, die trinkt.",
+        "Summe 11: Alle außer dir trinken.",
+        "Pasch: Du verteilst so viele Schlücke, wie ein Würfel zeigt.",
+        "Summe 2 (zwei Einsen): Du trinkst selbst – und erfindest eine Regel, die bis zur nächsten Doppel-Eins gilt.",
+        "Alles andere: nichts passiert, nächste Person."
+      ],
+      "trinkregeln": [
+        "7 = eine Person deiner Wahl trinkt 2 Schlücke.",
+        "11 = alle anderen trinken einen Schluck.",
+        "Pasch = Augen eines Würfels als Schlücke verteilen.",
+        "Doppel-Eins = 2 Schlücke für dich plus neue Regel.",
+        "Fällt ein Würfel vom Tisch: 1 Schluck."
+      ],
+      "varianten": [
+        "Siebener-Kette: Würfelt die nächste Person direkt wieder eine 7, trinkt die zuvor bestimmte Person doppelt."
+      ],
+      "handy": "siebener"
+    },
+    {
+      "id": "wuerfelpoker",
+      "name": "Würfelpoker-Fünfkampf",
+      "alias": [
+        "Kniffel-Variante",
+        "Yahtzee-Variante"
+      ],
+      "icon": "🎰",
+      "kategorie": "wuerfel",
+      "beschreibung": "Fünf Würfel, drei Würfe, ein Ziel pro Runde – eine schnelle Trinkvariante des bekannten Punktespiels.",
+      "spieler": {
+        "min": 2,
+        "max": 8
+      },
+      "dauer": "20–40 Min.",
+      "material": [
+        "wuerfel"
+      ],
+      "materialText": "5 Würfel (oder die Würfel-Funktion der App mit 5 Würfeln).",
+      "sauflevel": 2,
+      "ort": "drinnen",
+      "hilfsmittel": [
+        "wuerfel"
+      ],
+      "regeln": [
+        "Gespielt werden fünf Runden. Jede Runde hat ein festes Ziel: 1. Drilling, 2. Full House (Drilling + Paar), 3. Kleine Straße (vier in Folge), 4. Große Straße (fünf in Folge), 5. Fünfling (fünf Gleiche).",
+        "Wer dran ist, hat bis zu drei Würfe. Nach jedem Wurf darfst du beliebig viele Würfel liegen lassen.",
+        "Schaffst du das Ziel der Runde, bist du sicher. Schaffst du es nicht, trinkst du.",
+        "Nach fünf Runden geht es von vorn los – oder ihr hört auf, bevor es euch erwischt."
+      ],
+      "trinkregeln": [
+        "Ziel verfehlt: so viele Schlücke, wie die Rundennummer (Runde 1 = 1 Schluck … Runde 5 = 5 Schlücke).",
+        "Ziel schon im ersten Wurf geschafft: Verteile die Schlücke der Runde.",
+        "Fünfling egal in welcher Runde: Alle anderen trinken 3 Schlücke."
+      ],
+      "tipps": [
+        "Für den Fünfling vorsichtshalber schon mal das Glas auffüllen."
+      ]
+    },
+    {
+      "id": "dreimann",
+      "name": "Dreimann",
+      "alias": [
+        "Three Man"
+      ],
+      "icon": "3️⃣",
+      "kategorie": "wuerfel",
+      "beschreibung": "Wer eine Drei würfelt, wird zum Dreimann – und trinkt fortan bei jeder Drei mit.",
+      "spieler": {
+        "min": 3,
+        "max": 10
+      },
+      "dauer": "15–40 Min.",
+      "material": [
+        "wuerfel"
+      ],
+      "materialText": "2 Würfel.",
+      "sauflevel": 3,
+      "ort": "beides",
+      "hilfsmittel": [
+        "wuerfel"
+      ],
+      "regeln": [
+        "Zu Beginn würfelt jeder mit einem Würfel. Wer zuerst eine 3 hat, ist der Dreimann. Setzt ihm etwas auf (Mütze, Bierdeckel auf den Kopf).",
+        "Dann wird reihum mit zwei Würfeln gewürfelt. Wer würfelt, bleibt dran, solange etwas passiert.",
+        "Jede 3 auf einem Würfel oder eine Summe von 3: Der Dreimann trinkt.",
+        "Summe 7: Die Person links trinkt. Summe 11: Die Person rechts trinkt.",
+        "Pasch: Du darfst die beiden Würfel einzeln an Personen geben, die damit würfeln – die mit der niedrigeren Zahl trinkt.",
+        "Würfelst du selbst eine 3 als Summe (1 und 2), wirst du der neue Dreimann.",
+        "Passiert gar nichts, ist die nächste Person dran."
+      ],
+      "trinkregeln": [
+        "Dreimann trinkt bei jeder 3 einen Schluck.",
+        "7 und 11: Die betroffene Person trinkt einen Schluck.",
+        "Pasch-Duell: Die niedrigere Zahl trinkt so viele Schlücke, wie ihr Würfel zeigt.",
+        "Bei einer Doppel-Drei trinkt der Dreimann sein Glas aus."
+      ],
+      "tipps": [
+        "Wer Dreimann ist, darf seinen Hut erst abgeben, wenn er erlöst wird."
+      ]
+    },
+    {
+      "id": "bluffwuerfel",
+      "name": "Bluffwürfel",
+      "alias": [
+        "Liar's Dice",
+        "Lügenwürfel"
+      ],
+      "icon": "🎭",
+      "kategorie": "wuerfel",
+      "beschreibung": "Alle würfeln verdeckt, dann wird geboten: Wie viele Sechsen liegen insgesamt auf dem Tisch?",
+      "spieler": {
+        "min": 3,
+        "max": 8
+      },
+      "dauer": "20–40 Min.",
+      "material": [
+        "wuerfel",
+        "becher"
+      ],
+      "materialText": "5 Würfel und ein undurchsichtiger Becher pro Person.",
+      "sauflevel": 2,
+      "ort": "drinnen",
+      "regeln": [
+        "Jeder würfelt seine fünf Würfel unter dem eigenen Becher und schaut heimlich nach.",
+        "Die erste Person gibt ein Gebot ab, das sich auf ALLE Würfel am Tisch bezieht, z. B. „Vier Dreien“.",
+        "Die Einsen sind Joker und zählen als jede Zahl.",
+        "Die nächste Person muss überbieten – mehr Würfel derselben Zahl, oder gleich viele einer höheren Zahl – oder „Lüge!“ rufen.",
+        "Bei „Lüge!“ decken alle auf. Stimmt das Gebot (oder sind es sogar mehr), verliert der Rufer. Sonst verliert der Bieter.",
+        "Der Verlierer gibt einen Würfel ab. Wer keine Würfel mehr hat, ist raus."
+      ],
+      "trinkregeln": [
+        "Wer eine Runde verliert, trinkt so viele Schlücke, wie das Gebot daneben lag (mindestens 1, höchstens 4).",
+        "Liegt ein Gebot genau richtig, verteilt der Bieter 3 Schlücke.",
+        "Wer rausfliegt, trinkt 3 Schlücke und darf ab jetzt nur noch „Lüge!“ flüstern."
+      ]
+    },
+    {
+      "id": "chicago",
+      "name": "Chicago",
+      "icon": "🌆",
+      "kategorie": "wuerfel",
+      "beschreibung": "Elf Runden, jede mit einer Zielzahl von 2 bis 12 – wer sie oft trifft, darf verteilen.",
+      "spieler": {
+        "min": 2,
+        "max": 10
+      },
+      "dauer": "15–30 Min.",
+      "material": [
+        "wuerfel"
+      ],
+      "materialText": "2 Würfel und Stift & Zettel zum Mitzählen (optional).",
+      "sauflevel": 1,
+      "ort": "beides",
+      "hilfsmittel": [
+        "wuerfel"
+      ],
+      "regeln": [
+        "Es gibt elf Runden. In Runde 1 ist die Zielzahl 2, in Runde 2 die 3 … in der letzten Runde die 12.",
+        "In jeder Runde würfelt jeder genau einmal mit zwei Würfeln.",
+        "Trifft deine Summe die Zielzahl, bekommst du einen Punkt.",
+        "Nach elf Runden gewinnt, wer die meisten Punkte hat."
+      ],
+      "trinkregeln": [
+        "Zielzahl getroffen: Verteile so viele Schlücke, wie die Zielzahl geteilt durch drei ergibt (aufgerundet).",
+        "Zielzahl genau um eins verfehlt: 1 Schluck.",
+        "Am Ende trinkt die Person mit den wenigsten Punkten 3 Schlücke."
+      ],
+      "tipps": [
+        "Die 7 ist die häufigste Summe – in Runde 6 wird's also gesellig."
+      ]
+    },
+    {
+      "id": "zehntausend",
+      "name": "Zehntausend",
+      "alias": [
+        "10.000",
+        "Zilch"
+      ],
+      "icon": "💰",
+      "kategorie": "wuerfel",
+      "beschreibung": "Punkte sammeln mit sechs Würfeln – wer gierig wird, verliert alles.",
+      "spieler": {
+        "min": 2,
+        "max": 8
+      },
+      "dauer": "30–60 Min.",
+      "material": [
+        "wuerfel",
+        "stift"
+      ],
+      "materialText": "6 Würfel, Stift und Zettel.",
+      "sauflevel": 1,
+      "ort": "drinnen",
+      "hilfsmittel": [
+        "wuerfel"
+      ],
+      "regeln": [
+        "Wer dran ist, würfelt mit sechs Würfeln.",
+        "Punkte bringen: jede 1 = 100, jede 5 = 50, drei Gleiche = Augenzahl × 100 (drei Einsen = 1000), eine Straße 1–6 = 2000.",
+        "Nach jedem Wurf musst du mindestens einen Punkte-Würfel rauslegen. Dann darfst du mit den restlichen weiterwürfeln oder aufhören und die Punkte aufschreiben.",
+        "Würfelst du nichts Brauchbares, sind alle Punkte dieses Zugs weg.",
+        "Hast du alle sechs Würfel rausgelegt, darfst du mit allen sechs weiterwürfeln.",
+        "Wer zuerst 10.000 Punkte erreicht, gewinnt."
+      ],
+      "trinkregeln": [
+        "Alles verzockt: Trinke einen Schluck pro 200 verlorene Punkte (höchstens 5).",
+        "Wer in einem Zug über 1000 Punkte schreibt, verteilt 2 Schlücke.",
+        "Straße gewürfelt: Alle anderen trinken einen Schluck."
+      ],
+      "varianten": [
+        "Schnelle Partie: Spielt nur bis 5.000."
+      ]
+    },
+    {
+      "id": "regelwuerfel",
+      "name": "Regelwürfel",
+      "icon": "📋",
+      "kategorie": "wuerfel",
+      "beschreibung": "Jede Augenzahl hat eine eigene Aktion – einmal würfeln, und schon passiert was.",
+      "spieler": {
+        "min": 3,
+        "max": 15
+      },
+      "dauer": "15–30 Min.",
+      "material": [
+        "wuerfel"
+      ],
+      "materialText": "Ein Würfel.",
+      "sauflevel": 2,
+      "ort": "beides",
+      "hilfsmittel": [
+        "wuerfel"
+      ],
+      "regeln": [
+        "Reihum würfelt jeder mit einem Würfel und führt die Aktion aus:",
+        "1 – Du trinkst.",
+        "2 – Die Person links von dir trinkt.",
+        "3 – Die Person rechts von dir trinkt.",
+        "4 – Alle trinken.",
+        "5 – Kategorie: Nenne eine Kategorie, reihum zählt jeder etwas auf. Wer stockt, trinkt.",
+        "6 – Du stellst eine Regel auf, die bis zur nächsten 6 gilt."
+      ],
+      "trinkregeln": [
+        "Jede Trink-Aktion ist ein Schluck.",
+        "Verstoß gegen die aktuelle 6er-Regel: 2 Schlücke.",
+        "Wer zweimal hintereinander eine 1 würfelt, trinkt 3 Schlücke und darf danach eine Runde aussetzen."
+      ],
+      "varianten": [
+        "Eigene Tafel: Legt vor dem Spiel gemeinsam fest, was jede Zahl bedeutet."
+      ],
+      "handy": "regelwuerfel"
+    },
+    {
+      "id": "wuerfel21",
+      "name": "Würfel-21",
+      "icon": "🎯",
+      "kategorie": "wuerfel",
+      "beschreibung": "Mit einem Würfel möglichst nah an 21 kommen – ohne drüberzuschießen.",
+      "spieler": {
+        "min": 2,
+        "max": 8
+      },
+      "dauer": "10–20 Min.",
+      "material": [
+        "wuerfel"
+      ],
+      "materialText": "Ein Würfel.",
+      "sauflevel": 1,
+      "ort": "beides",
+      "hilfsmittel": [
+        "wuerfel"
+      ],
+      "regeln": [
+        "Wer dran ist, würfelt so oft er will und zählt alle Augen zusammen.",
+        "Wer über 21 kommt, hat sofort verloren.",
+        "Wer aufhört, sagt seine Summe an.",
+        "Wenn alle dran waren, gewinnt die höchste Summe bis 21."
+      ],
+      "trinkregeln": [
+        "Über 21: 3 Schlücke.",
+        "Niedrigste Summe (ohne die Überzieher): 2 Schlücke.",
+        "Genau 21: Alle anderen trinken einen Schluck."
+      ]
+    },
+    {
+      "id": "paschjagd",
+      "name": "Pasch-Jagd",
+      "icon": "👯",
+      "kategorie": "wuerfel",
+      "beschreibung": "Der Würfel wandert im Kreis, bis jemand einen Pasch würfelt – dann wird gejagt.",
+      "spieler": {
+        "min": 4,
+        "max": 12
+      },
+      "dauer": "10–20 Min.",
+      "material": [
+        "wuerfel",
+        "becher"
+      ],
+      "materialText": "Zwei Paar Würfel und zwei Becher.",
+      "sauflevel": 3,
+      "ort": "drinnen",
+      "regeln": [
+        "Zwei Würfelpaare starten auf gegenüberliegenden Seiten des Tisches.",
+        "Wer ein Paar hat, würfelt so lange, bis ein Pasch fällt. Dann gibt er die Würfel nach links weiter.",
+        "Holt ein Würfelpaar das andere ein (beide liegen bei derselben Person), hat diese Person verloren.",
+        "Danach starten die Paare neu an zwei gegenüberliegenden Plätzen."
+      ],
+      "trinkregeln": [
+        "Eingeholt: 3 Schlücke.",
+        "Wer bei einem Pasch eine Doppel-Sechs würfelt, darf die Richtung seines Paares umdrehen.",
+        "Wer einen Würfel vom Tisch würfelt, trinkt einen Schluck und würfelt nochmal."
+      ],
+      "tipps": [
+        "Je mehr Leute, desto spannender – bei vier Leuten wird's schnell hektisch."
+      ]
+    },
+    {
+      "id": "wuerfelduell",
+      "name": "Würfelduell",
+      "icon": "🤺",
+      "kategorie": "wuerfel",
+      "beschreibung": "Zwei gegeneinander, drei Würfe, der höhere Wurf gewinnt – ideal zum Klären von Streitfragen.",
+      "spieler": {
+        "min": 2,
+        "max": 2
+      },
+      "dauer": "2–5 Min.",
+      "material": [
+        "wuerfel"
+      ],
+      "materialText": "3 Würfel.",
+      "sauflevel": 1,
+      "ort": "beides",
+      "hilfsmittel": [
+        "wuerfel"
+      ],
+      "regeln": [
+        "Zwei Personen fordern sich heraus. Jeder würfelt einmal mit drei Würfeln.",
+        "Die höhere Summe gewinnt den Durchgang.",
+        "Wer zuerst zwei Durchgänge gewinnt, hat das Duell gewonnen.",
+        "Gleichstand im Durchgang: Beide würfeln noch einmal mit nur einem Würfel."
+      ],
+      "trinkregeln": [
+        "Duell verloren: 2 Schlücke.",
+        "Zwei Durchgänge ohne Gegenpunkt verloren: 3 Schlücke.",
+        "Wer einen Drilling würfelt, gewinnt den Durchgang sofort und verteilt einen Schluck an das Publikum."
+      ],
+      "tipps": [
+        "Perfekt, um zu entscheiden, wer die nächste Runde holt oder abwäscht."
+      ]
+    },
+    {
+      "id": "zahlentipp",
+      "name": "Zahlentipp",
+      "icon": "🔮",
+      "kategorie": "wuerfel",
+      "beschreibung": "Vor dem Wurf die Summe vorhersagen – Hellseher werden belohnt.",
+      "spieler": {
+        "min": 3,
+        "max": 15
+      },
+      "dauer": "10–20 Min.",
+      "material": [
+        "wuerfel"
+      ],
+      "materialText": "2 Würfel.",
+      "sauflevel": 1,
+      "ort": "beides",
+      "hilfsmittel": [
+        "wuerfel"
+      ],
+      "regeln": [
+        "Eine Person ist die Würflerin oder der Würfler.",
+        "Alle anderen tippen laut eine Summe zwischen 2 und 12 – jede Zahl darf nur einmal genannt werden.",
+        "Dann wird gewürfelt.",
+        "Danach wird die Würfelrolle weitergegeben."
+      ],
+      "trinkregeln": [
+        "Wer genau richtig liegt, verteilt 3 Schlücke.",
+        "Wer am weitesten daneben liegt, trinkt 2 Schlücke.",
+        "Tippt niemand richtig, trinkt der Würfler einen Schluck."
+      ]
+    },
+    {
+      "id": "werwuerdeeher",
+      "name": "Wer würde eher",
+      "alias": [
+        "Most Likely"
+      ],
+      "icon": "👉",
+      "kategorie": "ohne",
+      "beschreibung": "Auf drei zeigen alle auf die Person, die am ehesten … – und die trinkt.",
+      "spieler": {
+        "min": 4,
+        "max": 99
+      },
+      "dauer": "20–60 Min.",
+      "material": [
+        "nichts"
+      ],
+      "materialText": "Nichts – oder den Kartenmodus der App mit 60 fertigen Fragen.",
+      "sauflevel": 2,
+      "ort": "beides",
+      "fragen": "werwuerdeeher",
+      "regeln": [
+        "Eine Person liest eine Frage vor, die mit „Wer würde eher …“ beginnt.",
+        "Alle zählen gemeinsam bis drei und zeigen gleichzeitig auf eine Person.",
+        "Jeder Finger, der auf dich zeigt, zählt.",
+        "Wer die meisten Finger abbekommen hat, darf sich kurz verteidigen – oder es mit Würde tragen.",
+        "Die nächste Person liest die nächste Frage."
+      ],
+      "trinkregeln": [
+        "Pro Finger, der auf dich zeigt, ein Schluck.",
+        "Wer auf sich selbst zeigt, trinkt zur Belohnung für die Ehrlichkeit einen Extra-Schluck.",
+        "Zeigen alle auf dieselbe Person, darf diese danach 3 Schlücke verteilen."
+      ],
+      "varianten": [
+        "Daumen-Version: Statt zu zeigen, hält jeder den Daumen hoch oder runter, ob die vorlesende Person gemeint ist."
+      ]
+    },
+    {
+      "id": "wahrheitoderpflicht",
+      "name": "Wahrheit oder Pflicht",
+      "alias": [
+        "Truth or Dare"
+      ],
+      "icon": "🔥",
+      "kategorie": "ohne",
+      "beschreibung": "Ehrliche Antwort oder mutige Aufgabe – wer kneift, trinkt.",
+      "spieler": {
+        "min": 3,
+        "max": 15
+      },
+      "dauer": "30–60 Min.",
+      "material": [
+        "nichts"
+      ],
+      "materialText": "Nichts – oder den Kartenmodus der App mit über 100 Fragen und Aufgaben.",
+      "sauflevel": 2,
+      "ort": "beides",
+      "fragen": "wahrheitoderpflicht",
+      "hilfsmittel": [
+        "spieler"
+      ],
+      "regeln": [
+        "Wer dran ist, wählt: Wahrheit oder Pflicht.",
+        "Bei Wahrheit wird eine Frage gestellt, die ehrlich beantwortet werden muss.",
+        "Bei Pflicht gibt es eine Aufgabe, die sofort erledigt wird.",
+        "Wer nicht will, darf ablehnen – und trinkt dafür.",
+        "Danach ist die nächste Person dran. Mit eingetragenen Namen sagt der Kartenmodus an, wer dran ist."
+      ],
+      "trinkregeln": [
+        "Frage nicht beantwortet oder Aufgabe abgelehnt: 2 Schlücke.",
+        "Wer dreimal hintereinander Wahrheit wählt, muss beim nächsten Mal Pflicht nehmen oder 3 Schlücke trinken.",
+        "Besonders mutige Pflicht erledigt: Du darfst 2 Schlücke verteilen."
+      ],
+      "tipps": [
+        "Grenzen sind okay. Niemand muss etwas tun, das er nicht will – dafür gibt's ja das Ablehnen."
+      ]
+    },
+    {
+      "id": "bizzbuzz",
+      "name": "Bizz-Buzz",
+      "icon": "🧮",
+      "kategorie": "ohne",
+      "beschreibung": "Die Profi-Version von Buzz: Fünfer werden zu „Bizz“, Siebener zu „Buzz“.",
+      "spieler": {
+        "min": 3,
+        "max": 15
+      },
+      "dauer": "10–20 Min.",
+      "material": [
+        "nichts"
+      ],
+      "sauflevel": 2,
+      "ort": "beides",
+      "regeln": [
+        "Reihum wird gezählt.",
+        "Zahlen, die durch 5 teilbar sind oder eine 5 enthalten, werden durch „Bizz“ ersetzt.",
+        "Zahlen, die durch 7 teilbar sind oder eine 7 enthalten, werden durch „Buzz“ ersetzt.",
+        "Trifft beides zu (z. B. 35 oder 57), sagt man „Bizz-Buzz“.",
+        "Wer einen Fehler macht, beginnt wieder bei 1."
+      ],
+      "trinkregeln": [
+        "Fehler: 2 Schlücke.",
+        "Wer ein korrektes „Bizz-Buzz“ schafft, verteilt einen Schluck.",
+        "Erreicht die Runde die 50, trinken alle auf das Mathe-Genie in sich."
+      ]
+    },
+    {
+      "id": "wortkette",
+      "name": "Wortkette",
+      "icon": "🔗",
+      "kategorie": "ohne",
+      "beschreibung": "Jedes Wort beginnt mit dem letzten Buchstaben des vorherigen – schnell und ohne Wiederholung.",
+      "spieler": {
+        "min": 2,
+        "max": 15
+      },
+      "dauer": "10–20 Min.",
+      "material": [
+        "nichts"
+      ],
+      "sauflevel": 1,
+      "ort": "beides",
+      "hilfsmittel": [
+        "timer"
+      ],
+      "regeln": [
+        "Die erste Person sagt ein Wort, z. B. „Bier“.",
+        "Die nächste Person sagt ein Wort, das mit dem letzten Buchstaben beginnt: „Rakete“.",
+        "Dann weiter: „Elefant“, „Tomate“ …",
+        "Jedes Wort darf an diesem Abend nur einmal vorkommen.",
+        "Wer länger als fünf Sekunden braucht oder ein Wort wiederholt, hat verloren."
+      ],
+      "trinkregeln": [
+        "Zu langsam oder Wiederholung: 1 Schluck.",
+        "Wer ein Wort mit mehr als 15 Buchstaben bringt, verteilt 2 Schlücke.",
+        "Wer ein ausgedachtes Wort benutzt und erwischt wird, trinkt 2 Schlücke."
+      ],
+      "varianten": [
+        "Themenkette: Nur Tiere, nur Städte oder nur Essen erlaubt."
+      ]
+    },
+    {
+      "id": "kategorien",
+      "name": "Kategorien",
+      "alias": [
+        "Kategorie-Klatschen"
+      ],
+      "icon": "🗂️",
+      "kategorie": "ohne",
+      "beschreibung": "Im Takt klatschen und reihum Begriffe zu einem Thema nennen – wer aus dem Rhythmus fällt, trinkt.",
+      "spieler": {
+        "min": 3,
+        "max": 15
+      },
+      "dauer": "10–30 Min.",
+      "material": [
+        "nichts"
+      ],
+      "sauflevel": 1,
+      "ort": "beides",
+      "regeln": [
+        "Alle klatschen gemeinsam einen gleichmäßigen Takt: zweimal auf die Oberschenkel, zweimal in die Hände.",
+        "Wer anfängt, nennt im Takt eine Kategorie, z. B. „Biersorten“ oder „Dinge im Kühlschrank“.",
+        "Reihum muss jeder im nächsten Takt einen passenden Begriff nennen.",
+        "Wer zögert, wiederholt oder aus dem Takt kommt, verliert.",
+        "Der Verlierer wählt die nächste Kategorie."
+      ],
+      "trinkregeln": [
+        "Verloren: 2 Schlücke.",
+        "Wer eine Kategorie wählt, zu der ihm selbst beim ersten Durchgang nichts einfällt, trinkt 3 Schlücke.",
+        "Schafft die Runde drei komplette Durchgänge, trinkt die Person, die die Kategorie gewählt hat."
+      ],
+      "tipps": [
+        "Gute Kategorien: Automarken, Fußballvereine, Pizzabeläge, Dinge, die man im Urlaub vergisst."
+      ]
+    },
+    {
+      "id": "daumenkoenig",
+      "name": "Daumenkönig",
+      "alias": [
+        "Thumb Master"
+      ],
+      "icon": "👍",
+      "kategorie": "ohne",
+      "beschreibung": "Ein Daumen auf dem Tisch – und wer es zuletzt merkt, hat verloren.",
+      "spieler": {
+        "min": 3,
+        "max": 15
+      },
+      "dauer": "läuft nebenbei",
+      "material": [
+        "nichts"
+      ],
+      "sauflevel": 1,
+      "ort": "drinnen",
+      "regeln": [
+        "Bestimmt per Zufall einen Daumenkönig.",
+        "Der Daumenkönig legt irgendwann unauffällig einen Daumen auf die Tischkante.",
+        "Alle anderen, die es bemerken, machen es nach.",
+        "Wer es als Letztes merkt, verliert – und wird der neue Daumenkönig.",
+        "Das Spiel läuft nebenbei, während ihr euch unterhaltet oder andere Spiele spielt."
+      ],
+      "trinkregeln": [
+        "Zuletzt den Daumen gelegt: 2 Schlücke.",
+        "Wer den Daumen legt, ohne dass der König angefangen hat, trinkt einen Schluck."
+      ],
+      "varianten": [
+        "Mehr Gesten: Der König darf auch die Hand aufs Herz legen oder sich ans Ohrläppchen fassen."
+      ]
+    },
+    {
+      "id": "fragenkoenig",
+      "name": "Fragenkönig",
+      "alias": [
+        "Question Master"
+      ],
+      "icon": "❓",
+      "kategorie": "ohne",
+      "beschreibung": "Wer dem Fragenkönig eine Frage beantwortet, hat verloren – Gegenfrage ist die einzige Rettung.",
+      "spieler": {
+        "min": 3,
+        "max": 15
+      },
+      "dauer": "läuft nebenbei",
+      "material": [
+        "nichts"
+      ],
+      "sauflevel": 1,
+      "ort": "beides",
+      "regeln": [
+        "Eine Person wird Fragenkönig.",
+        "Ab sofort darf auf keine Frage des Fragenkönigs geantwortet werden – außer mit einer Gegenfrage.",
+        "Der Fragenkönig versucht, möglichst harmlos zu fragen: „Willst du noch Chips?“",
+        "Wer antwortet, wird der neue Fragenkönig."
+      ],
+      "trinkregeln": [
+        "Wer eine Frage des Königs beantwortet: 1 Schluck.",
+        "Wer einen falschen Alarm auslöst (der König hat gar nicht gefragt): 1 Schluck.",
+        "Bleibt jemand eine Stunde lang König, darf er 5 Schlücke verteilen und abdanken."
+      ]
+    },
+    {
+      "id": "kofferpacken",
+      "name": "Ich packe meinen Koffer",
+      "icon": "🧳",
+      "kategorie": "ohne",
+      "beschreibung": "Das Gedächtnisspiel aus dem Schulbus – diesmal mit Konsequenzen.",
+      "spieler": {
+        "min": 3,
+        "max": 12
+      },
+      "dauer": "10–20 Min.",
+      "material": [
+        "nichts"
+      ],
+      "sauflevel": 1,
+      "ort": "beides",
+      "regeln": [
+        "Die erste Person sagt: „Ich packe meinen Koffer und nehme mit: eine Sonnenbrille.“",
+        "Die nächste wiederholt alles und fügt etwas hinzu: „… eine Sonnenbrille und einen Flaschenöffner.“",
+        "So geht es reihum weiter. Die Liste wird immer länger.",
+        "Wer etwas vergisst oder die Reihenfolge vertauscht, hat verloren. Danach beginnt ein neuer Koffer."
+      ],
+      "trinkregeln": [
+        "Vergessen oder vertauscht: so viele Schlücke, wie Gegenstände im Koffer waren, geteilt durch drei (aufgerundet).",
+        "Wer 15 Gegenstände fehlerfrei aufzählt, verteilt 3 Schlücke."
+      ],
+      "varianten": [
+        "Mit Gesten: Zu jedem Gegenstand gehört eine Bewegung, die mitgemacht werden muss."
+      ]
+    },
+    {
+      "id": "zwanzigfragen",
+      "name": "Zwanzig Fragen",
+      "icon": "🕵️",
+      "kategorie": "ohne",
+      "beschreibung": "Eine Person denkt sich etwas aus, alle anderen haben 20 Ja-Nein-Fragen zum Erraten.",
+      "spieler": {
+        "min": 3,
+        "max": 12
+      },
+      "dauer": "10–30 Min.",
+      "material": [
+        "nichts"
+      ],
+      "sauflevel": 1,
+      "ort": "beides",
+      "regeln": [
+        "Eine Person denkt sich einen Begriff aus – Mensch, Tier, Gegenstand oder Ort.",
+        "Die anderen stellen reihum Fragen, die nur mit Ja oder Nein beantwortet werden.",
+        "Insgesamt gibt es 20 Fragen. Wer eine Vermutung hat, darf sie statt einer Frage äußern.",
+        "Wird der Begriff erraten, denkt sich die Person, die richtig lag, den nächsten aus."
+      ],
+      "trinkregeln": [
+        "Falsch geraten: 1 Schluck.",
+        "Erraten: Die ausdenkende Person trinkt einen Schluck pro fünf übrige Fragen.",
+        "Nach 20 Fragen nicht erraten: Alle Ratenden trinken einen Schluck."
+      ]
+    },
+    {
+      "id": "reimkette",
+      "name": "Reimkette",
+      "icon": "🎤",
+      "kategorie": "ohne",
+      "beschreibung": "Ein Wort, und reihum wird darauf gereimt, bis keinem mehr was einfällt.",
+      "spieler": {
+        "min": 3,
+        "max": 12
+      },
+      "dauer": "10–20 Min.",
+      "material": [
+        "nichts"
+      ],
+      "sauflevel": 1,
+      "ort": "beides",
+      "regeln": [
+        "Die erste Person sagt ein Wort, z. B. „Haus“.",
+        "Reihum nennt jeder ein Wort, das sich darauf reimt: „Maus“, „raus“, „Applaus“ …",
+        "Wer nichts findet, länger als fünf Sekunden braucht oder ein Wort wiederholt, verliert.",
+        "Der Verlierer gibt das nächste Wort vor."
+      ],
+      "trinkregeln": [
+        "Verloren: 1 Schluck.",
+        "Wer einen ganzen Reim-Satz statt eines Wortes bringt, verteilt 2 Schlücke.",
+        "Wer ein Wort vorgibt, auf das sich nichts reimt (z. B. „Mensch“), trinkt selbst 2 Schlücke."
+      ]
+    },
+    {
+      "id": "nasenspiel",
+      "name": "Nasenspiel",
+      "icon": "👃",
+      "kategorie": "ohne",
+      "beschreibung": "Wer zuletzt den Finger an der Nase hat, verliert – ein Spiel, das den ganzen Abend lauert.",
+      "spieler": {
+        "min": 3,
+        "max": 30
+      },
+      "dauer": "läuft nebenbei",
+      "material": [
+        "nichts"
+      ],
+      "sauflevel": 1,
+      "ort": "beides",
+      "regeln": [
+        "Irgendwann am Abend legt jemand ganz beiläufig einen Finger an die Nase.",
+        "Alle, die es bemerken, machen es nach – möglichst unauffällig.",
+        "Wer es als Letztes bemerkt, verliert.",
+        "Gilt ab Spielstart für den ganzen Abend, auch im Gespräch, beim Essen, in der Kneipe."
+      ],
+      "trinkregeln": [
+        "Letzter an der Nase: 2 Schlücke.",
+        "Wer es in den ersten zehn Minuten nach dem eigenen Verlieren wieder startet, trinkt selbst einen Schluck – das ist Rache, keine Strategie."
+      ]
+    },
+    {
+      "id": "zwinkermoerder",
+      "name": "Zwinkermörder",
+      "alias": [
+        "Mörder blinzelt"
+      ],
+      "icon": "😉",
+      "kategorie": "ohne",
+      "beschreibung": "Ein geheimer Mörder tötet per Augenzwinkern – wer ihn enttarnt, ist der Held.",
+      "spieler": {
+        "min": 5,
+        "max": 15
+      },
+      "dauer": "15–30 Min.",
+      "material": [
+        "nichts"
+      ],
+      "materialText": "Optional: Spielkarten zum Verteilen der Rollen.",
+      "sauflevel": 1,
+      "ort": "drinnen",
+      "hilfsmittel": [
+        "spieler"
+      ],
+      "regeln": [
+        "Verteilt geheim die Rollen: Ein Mörder, alle anderen sind unschuldig. Zum Beispiel mit Karten – wer das Pik-Ass zieht, ist der Mörder.",
+        "Alle sitzen im Kreis und schauen sich ganz normal an.",
+        "Der Mörder tötet, indem er jemandem unauffällig zuzwinkert.",
+        "Wer angezwinkert wird, wartet ein paar Sekunden und „stirbt“ dann dramatisch.",
+        "Wer glaubt, den Mörder zu kennen, ruft „Verdacht!“ und nennt einen Namen. Liegt er falsch, ist er raus.",
+        "Das Spiel endet, wenn der Mörder enttarnt ist oder nur noch zwei Leute leben."
+      ],
+      "trinkregeln": [
+        "Wer stirbt, trinkt einen Schluck.",
+        "Falscher Verdacht: 2 Schlücke.",
+        "Enttarnter Mörder: Trinkt so viele Schlücke, wie er noch nicht getötet hat (alle Lebenden ohne ihn).",
+        "Mörder gewinnt: Alle trinken auf den perfekten Täter."
+      ]
+    },
+    {
+      "id": "keinjanein",
+      "name": "Kein Ja, kein Nein",
+      "icon": "🤐",
+      "kategorie": "ohne",
+      "beschreibung": "Ein ganzer Abend ohne die zwei einfachsten Wörter der Welt.",
+      "spieler": {
+        "min": 3,
+        "max": 30
+      },
+      "dauer": "läuft nebenbei",
+      "material": [
+        "nichts"
+      ],
+      "sauflevel": 1,
+      "ort": "beides",
+      "regeln": [
+        "Ab Spielstart sind die Wörter „Ja“ und „Nein“ verboten (auch „Jo“, „Nö“ und „Jein“).",
+        "Alle versuchen, sich gegenseitig zu einem Ja oder Nein zu verleiten.",
+        "Wer erwischt wird, verliert.",
+        "Das Spiel läuft, bis jemand „Feierabend!“ ruft – und das ist kein Ja."
+      ],
+      "trinkregeln": [
+        "Ja oder Nein gesagt: 1 Schluck.",
+        "Wer jemand anderen zu Unrecht beschuldigt, trinkt einen Schluck.",
+        "Wer jemanden mit einer besonders fiesen Frage erwischt, darf einen Extra-Schluck verteilen."
+      ]
+    },
+    {
+      "id": "verboteneswort",
+      "name": "Verbotenes Wort",
+      "icon": "🚫",
+      "kategorie": "ohne",
+      "beschreibung": "Jede Person bekommt ein Wort, das sie den Abend über nicht sagen darf.",
+      "spieler": {
+        "min": 3,
+        "max": 20
+      },
+      "dauer": "läuft nebenbei",
+      "material": [
+        "nichts"
+      ],
+      "sauflevel": 1,
+      "ort": "beides",
+      "regeln": [
+        "Die Gruppe legt für jede Person ein Wort fest, das sie ab sofort nicht mehr sagen darf – etwa „also“, „genau“ oder „krass“. Alle kennen alle Wörter.",
+        "Versucht, euch gegenseitig in Gespräche zu verwickeln, in denen das verbotene Wort fallen muss.",
+        "Wer sein Wort sagt, wird erwischt, sobald es jemand bemerkt und darauf zeigt."
+      ],
+      "trinkregeln": [
+        "Eigenes Wort gesagt: 1 Schluck.",
+        "Wer dreimal erwischt wurde, bekommt ein zweites verbotenes Wort dazu.",
+        "Wer jemanden erwischt, darf einen Schluck verteilen."
+      ],
+      "tipps": [
+        "Füllwörter sind gemein gut: „halt“, „quasi“, „eigentlich“."
+      ]
+    },
+    {
+      "id": "blindzaehlen",
+      "name": "Blind zählen",
+      "icon": "🙈",
+      "kategorie": "ohne",
+      "beschreibung": "Gemeinsam bis 20 zählen – ohne Absprache und ohne dass zwei gleichzeitig reden.",
+      "spieler": {
+        "min": 4,
+        "max": 15
+      },
+      "dauer": "5–15 Min.",
+      "material": [
+        "nichts"
+      ],
+      "sauflevel": 1,
+      "ort": "beides",
+      "regeln": [
+        "Alle schließen die Augen.",
+        "Die Gruppe zählt laut von 1 bis 20. Jede Person darf jederzeit die nächste Zahl sagen, aber es gibt keine Reihenfolge.",
+        "Sagen zwei oder mehr Leute gleichzeitig eine Zahl, haben diese verloren, und es geht bei 1 weiter.",
+        "Schafft die Gruppe die 20, habt ihr gemeinsam gewonnen."
+      ],
+      "trinkregeln": [
+        "Gleichzeitig gesprochen: Alle Beteiligten trinken einen Schluck.",
+        "Wer drei Zahlen hintereinander sagt, trinkt einen Schluck für die Gier.",
+        "Bei Erfolg: alle prosten sich zu und trinken einen Schluck."
+      ]
+    },
+    {
+      "id": "einwortgeschichte",
+      "name": "Ein-Wort-Geschichte",
+      "icon": "📖",
+      "kategorie": "ohne",
+      "beschreibung": "Reihum erzählt jeder genau ein Wort – und gemeinsam entsteht eine völlig absurde Geschichte.",
+      "spieler": {
+        "min": 3,
+        "max": 12
+      },
+      "dauer": "10–20 Min.",
+      "material": [
+        "nichts"
+      ],
+      "sauflevel": 1,
+      "ort": "beides",
+      "regeln": [
+        "Die erste Person beginnt mit „Es“, die nächste sagt „war“, dann „einmal“ …",
+        "Jede Person darf immer nur ein einziges Wort sagen.",
+        "Die Geschichte muss grammatikalisch einigermaßen Sinn ergeben.",
+        "Wer zögert, Unsinn reinwirft oder den Satz grammatisch zerstört, verliert. Die Geschichte geht trotzdem weiter."
+      ],
+      "trinkregeln": [
+        "Zu lange gezögert oder Satz kaputt gemacht: 1 Schluck.",
+        "Wer einen Satz mit einem Punkt elegant beendet, verteilt einen Schluck.",
+        "Taucht in der Geschichte ein Getränk auf, trinken alle einen Schluck."
+      ]
+    },
+    {
+      "id": "zweiwahrheiten",
+      "name": "Zwei Wahrheiten, eine Lüge",
+      "icon": "🤔",
+      "kategorie": "ohne",
+      "beschreibung": "Drei Behauptungen über dich, eine davon erfunden – erkennen die anderen welche?",
+      "spieler": {
+        "min": 3,
+        "max": 12
+      },
+      "dauer": "15–40 Min.",
+      "material": [
+        "nichts"
+      ],
+      "sauflevel": 1,
+      "ort": "beides",
+      "regeln": [
+        "Wer dran ist, erzählt drei Dinge über sich. Zwei sind wahr, eins ist gelogen.",
+        "Alle anderen überlegen und zeigen auf drei gleichzeitig mit 1, 2 oder 3 Fingern, welche Aussage sie für die Lüge halten.",
+        "Dann wird aufgelöst – gern mit der Geschichte dahinter.",
+        "Die nächste Person ist dran."
+      ],
+      "trinkregeln": [
+        "Wer die Lüge nicht erkannt hat: 1 Schluck.",
+        "Fallen alle auf deine Lüge herein, darfst du 3 Schlücke verteilen.",
+        "Durchschauen alle deine Lüge, trinkst du 2 Schlücke."
+      ]
+    },
+    {
+      "id": "fluesterfrage",
+      "name": "Flüsterfrage",
+      "alias": [
+        "Paranoia"
+      ],
+      "icon": "🤫",
+      "kategorie": "ohne",
+      "beschreibung": "Eine geflüsterte Frage, eine laute Antwort – und nur eine Münze entscheidet, ob alle erfahren, worum es ging.",
+      "spieler": {
+        "min": 4,
+        "max": 12
+      },
+      "dauer": "15–40 Min.",
+      "material": [
+        "nichts"
+      ],
+      "materialText": "Eine Münze – oder den Münzwurf der App.",
+      "sauflevel": 2,
+      "ort": "drinnen",
+      "hilfsmittel": [
+        "muenze"
+      ],
+      "regeln": [
+        "Wer dran ist, flüstert der Person links eine Frage ins Ohr, deren Antwort ein Name aus der Runde ist – z. B. „Wer hier hat den schrägsten Musikgeschmack?“",
+        "Die gefragte Person antwortet laut nur mit dem Namen.",
+        "Die genannte Person darf sich nun freikaufen und erfahren, worum es ging: Dann wird eine Münze geworfen.",
+        "Kopf: Die Frage wird laut vorgelesen. Zahl: Die Frage bleibt für immer geheim.",
+        "Dann flüstert die gefragte Person der nächsten eine neue Frage zu."
+      ],
+      "trinkregeln": [
+        "Wer neugierig ist und die Münze werfen lassen will, trinkt vorher 2 Schlücke.",
+        "Wer genannt wird und es nicht wissen will, trinkt nichts – aber muss damit leben.",
+        "Wird die Frage vorgelesen, trinkt die Person, die geantwortet hat, einen Schluck."
+      ],
+      "tipps": [
+        "Lieber witzig als verletzend – das Spiel lebt von harmlosen Fragen mit überraschenden Antworten."
+      ]
+    },
+    {
+      "id": "schnickschnack",
+      "name": "Schnick-Schnack-Turnier",
+      "alias": [
+        "Schere, Stein, Papier"
+      ],
+      "icon": "✂️",
+      "kategorie": "ohne",
+      "beschreibung": "Schere, Stein, Papier im K.-o.-System – mit einem lautstarken Fanclub für jeden Verlierer.",
+      "spieler": {
+        "min": 4,
+        "max": 30
+      },
+      "dauer": "10–20 Min.",
+      "material": [
+        "nichts"
+      ],
+      "sauflevel": 1,
+      "ort": "beides",
+      "regeln": [
+        "Alle suchen sich einen Gegner und spielen Schere, Stein, Papier – wer zuerst zwei Siege hat, gewinnt das Duell.",
+        "Wer verliert, wird zum Fan des Gewinners: Er läuft hinter ihm her und feuert ihn lautstark an.",
+        "Die Gewinner suchen sich neue Gegner, ihre Fans kommen mit und feuern mit.",
+        "Am Ende stehen sich zwei Spieler mit riesigen Fanclubs gegenüber. Das Finale entscheidet."
+      ],
+      "trinkregeln": [
+        "Wer ein Duell verliert: 1 Schluck.",
+        "Verliert dein Champion, trinkst du mit ihm.",
+        "Der Gesamtsieger darf jedem einzelnen Fan des Final-Verlierers einen Schluck geben."
+      ]
+    },
+    {
+      "id": "zungenbrecher",
+      "name": "Zungenbrecher-Runde",
+      "icon": "👅",
+      "kategorie": "ohne",
+      "beschreibung": "Je länger der Abend, desto schwerer die Sätze – wer sich verhaspelt, trinkt.",
+      "spieler": {
+        "min": 2,
+        "max": 15
+      },
+      "dauer": "10–20 Min.",
+      "material": [
+        "nichts"
+      ],
+      "sauflevel": 1,
+      "ort": "beides",
+      "regeln": [
+        "Reihum muss jeder einen Zungenbrecher dreimal schnell hintereinander sagen.",
+        "Die anderen sind die Jury und achten auf jeden Versprecher.",
+        "Wer es schafft, gibt den nächsten Zungenbrecher vor.",
+        "Gute Startsätze: „Fischers Fritz fischt frische Fische“ oder „Zwischen zwei Zwetschgenzweigen zwitschern zwei Schwalben“ – oder ihr erfindet eigene."
+      ],
+      "trinkregeln": [
+        "Verhaspelt: 1 Schluck.",
+        "Beim ersten Versuch fehlerfrei: 2 Schlücke verteilen.",
+        "Wer einen selbst erfundenen Zungenbrecher nicht selbst schafft, trinkt 3 Schlücke."
+      ]
+    },
+    {
+      "id": "flipcup",
+      "name": "Flip Cup",
+      "alias": [
+        "Becher-Flip",
+        "Kippbecher"
+      ],
+      "icon": "🔄",
+      "kategorie": "becher",
+      "beschreibung": "Staffellauf am Tisch: austrinken, Becher mit einem Schnipp umdrehen, Nächster.",
+      "spieler": {
+        "min": 4,
+        "max": 16
+      },
+      "dauer": "5–10 Min. pro Rennen",
+      "material": [
+        "becher"
+      ],
+      "materialText": "Ein Partybecher pro Person, ein langer Tisch.",
+      "sauflevel": 2,
+      "ort": "beides",
+      "afModus": "getraenk",
+      "regeln": [
+        "Zwei Teams stellen sich an den Längsseiten des Tisches gegenüber auf. Vor jeder Person steht ein Becher, etwa zu einem Viertel gefüllt.",
+        "Auf „Los!“ trinken die Ersten beider Teams ihren Becher leer und stellen ihn mit der Öffnung nach oben an die Tischkante.",
+        "Mit einem Finger wird der Becher von unten angeschnippt, sodass er sich umdreht und kopfüber auf dem Tisch landet.",
+        "Klappt es nicht, wird so lange weiterprobiert, bis er steht.",
+        "Erst dann darf die nächste Person im Team trinken.",
+        "Das Team, dessen letzter Becher zuerst umgedreht steht, gewinnt."
+      ],
+      "trinkregeln": [
+        "Jeder trinkt seinen eigenen Becher aus – das ist der Lauf.",
+        "Das Verliererteam trinkt zusätzlich einen Schluck pro Person.",
+        "Wer vor dem eigenen Start trinkt, startet nochmal von vorn – mit nachgefülltem Becher."
+      ],
+      "varianten": [
+        "Alle gegen alle: Jeder spielt für sich mit drei Bechern hintereinander."
+      ],
+      "tipps": [
+        "Becher wirklich nur wenig füllen – es geht um Geschick, nicht um Menge."
+      ]
+    },
+    {
+      "id": "muenzhuepfer",
+      "name": "Münzhüpfer",
+      "alias": [
+        "Quarters",
+        "Münzspringen"
+      ],
+      "icon": "🪙",
+      "kategorie": "becher",
+      "beschreibung": "Eine Münze auf den Tisch springen lassen und im Glas landen – wer trifft, bestimmt.",
+      "spieler": {
+        "min": 2,
+        "max": 10
+      },
+      "dauer": "15–30 Min.",
+      "material": [
+        "muenze",
+        "becher"
+      ],
+      "materialText": "Eine Münze (1- oder 2-Euro-Stück) und ein Glas oder Schnapsglas.",
+      "sauflevel": 2,
+      "ort": "drinnen",
+      "regeln": [
+        "Stell ein Glas in die Mitte des Tisches.",
+        "Wer dran ist, lässt die Münze aus Kinnhöhe flach auf den Tisch prallen, sodass sie ins Glas hüpft.",
+        "Triffst du, bestimmst du eine Person, die trinkt, und darfst nochmal.",
+        "Triffst du dreimal hintereinander, darfst du eine Regel aufstellen.",
+        "Verfehlst du, ist die nächste Person dran."
+      ],
+      "trinkregeln": [
+        "Getroffen: Eine Person deiner Wahl trinkt 2 Schlücke.",
+        "Dreimal hintereinander getroffen: neue Regel.",
+        "Die Münze landet beim ersten Versuch direkt im Glas, ohne den Tisch zu berühren: zählt nicht und du trinkst einen Schluck."
+      ],
+      "varianten": [
+        "Schnapsglas-Profi: Mit einem kleinen Glas – Treffer zählen doppelt."
+      ]
+    },
+    {
+      "id": "flaschendrehen",
+      "name": "Flaschendrehen mit Trinkregeln",
+      "icon": "🍾",
+      "kategorie": "becher",
+      "beschreibung": "Die Flasche entscheidet, wen es trifft – und das Feld, auf dem sie landet, was passiert.",
+      "spieler": {
+        "min": 4,
+        "max": 15
+      },
+      "dauer": "20–40 Min.",
+      "material": [
+        "flasche"
+      ],
+      "materialText": "Eine leere Flasche und ein glatter Boden oder Tisch.",
+      "sauflevel": 2,
+      "ort": "beides",
+      "regeln": [
+        "Alle sitzen im Kreis, die Flasche liegt in der Mitte.",
+        "Wer dran ist, dreht die Flasche. Der Flaschenhals zeigt auf die Person, die es trifft.",
+        "Zeigt die Flasche auf dich selbst, drehst du nochmal.",
+        "Wer gedreht hat, entscheidet, was die getroffene Person tun muss: trinken, eine Wahrheitsfrage beantworten oder eine Pflicht erfüllen.",
+        "Die getroffene Person dreht als Nächstes."
+      ],
+      "trinkregeln": [
+        "Getroffen bei „trinken“: 2 Schlücke.",
+        "Getroffen bei „Wahrheit“ oder „Pflicht“ und abgelehnt: 3 Schlücke.",
+        "Zeigt die Flasche genau zwischen zwei Personen: Beide trinken einen Schluck."
+      ],
+      "varianten": [
+        "Trinkpartner-Dreh: Wer getroffen wird, dreht sofort nochmal – die zweite Person wird für die nächste Runde Trinkpartner."
+      ],
+      "tipps": [
+        "Für Wahrheit oder Pflicht gibt es in der App einen eigenen Kartenmodus."
+      ],
+      "hilfsmittel": [
+        "drehen"
+      ]
+    },
+    {
+      "id": "becherjagd",
+      "name": "Becherjagd",
+      "alias": [
+        "Rage Cage",
+        "Stack Cup"
+      ],
+      "icon": "🏃",
+      "kategorie": "becher",
+      "beschreibung": "Zwei Bälle, viele Becher – wer überholt wird, muss den Becher stapeln.",
+      "spieler": {
+        "min": 4,
+        "max": 12
+      },
+      "dauer": "15–30 Min.",
+      "material": [
+        "becher",
+        "ball"
+      ],
+      "materialText": "Ca. 20 Partybecher (ein paar mit etwas Getränk gefüllt), 2 Tischtennisbälle.",
+      "sauflevel": 3,
+      "ort": "drinnen",
+      "regeln": [
+        "Stellt in die Tischmitte einen großen Haufen Becher, einige davon gefüllt, einen in der Mitte deutlich voller.",
+        "Zwei gegenüberstehende Personen bekommen je einen leeren Becher und einen Ball.",
+        "Beide versuchen, ihren Ball mit einem Aufsetzer auf den Tisch in ihren Becher zu werfen. Wer trifft, gibt Ball und Becher nach links weiter.",
+        "Wer beim ersten Versuch trifft, darf den Becher an jede beliebige Person weitergeben.",
+        "Trifft jemand, während die Person links von ihm noch wirft, stapelt er seinen Becher in deren Becher: Sie wurde überholt.",
+        "Wer überholt wurde, nimmt einen gefüllten Becher aus der Mitte, trinkt ihn und macht mit dem neuen leeren Becher weiter.",
+        "Wer den vollen Becher in der Mitte erwischt, hat verloren und das Spiel ist vorbei."
+      ],
+      "trinkregeln": [
+        "Überholt: einen Becher aus der Mitte trinken.",
+        "Den großen Becher in der Mitte erwischt: austrinken, Runde vorbei.",
+        "Wer den Ball vom Tisch fallen lässt, trinkt einen Schluck."
+      ],
+      "tipps": [
+        "Becher in der Mitte nur wenig füllen – es werden ziemlich viele."
+      ],
+      "afModus": "getraenk"
+    },
+    {
+      "id": "becherroulette",
+      "name": "Becher-Roulette",
+      "icon": "🎡",
+      "kategorie": "becher",
+      "beschreibung": "Sechs Becher, sechs Zahlen, ein Würfel – und einer davon hat eine Überraschung.",
+      "spieler": {
+        "min": 3,
+        "max": 10
+      },
+      "dauer": "10–20 Min.",
+      "material": [
+        "becher",
+        "wuerfel"
+      ],
+      "materialText": "6 kleine Becher und ein Würfel.",
+      "sauflevel": 2,
+      "ort": "drinnen",
+      "hilfsmittel": [
+        "wuerfel"
+      ],
+      "regeln": [
+        "Nummeriert sechs kleine Becher von 1 bis 6 und stellt sie in einer Reihe auf.",
+        "Eine Person füllt sie heimlich: fünf mit Wasser, einen mit einem Getränk nach Wahl der Gruppe (oder umgekehrt, je nach Laune).",
+        "Reihum wird gewürfelt. Die Zahl bestimmt den Becher, den du trinken musst.",
+        "Ist der Becher schon leer, gibst du den Würfel weiter.",
+        "Sind alle Becher getrunken, füllt die Person, die den besonderen Becher erwischt hat, neu."
+      ],
+      "trinkregeln": [
+        "Gewürfelter Becher wird getrunken.",
+        "Den besonderen Becher erwischt: Du darfst zusätzlich 2 Schlücke verteilen – oder musst sie trinken, je nachdem, was drin war.",
+        "Wer beim Trinken das Gesicht verzieht und damit verrät, welcher Becher es war, trinkt einen Schluck extra."
+      ],
+      "tipps": [
+        "Mit Wasser und Limo statt Alkohol funktioniert's genauso gut – Hauptsache, man sieht es den Bechern nicht an."
+      ],
+      "afModus": "getraenk"
+    },
+    {
+      "id": "kronkorkenschnipsen",
+      "name": "Kronkorken-Schnipsen",
+      "icon": "🎯",
+      "kategorie": "becher",
+      "beschreibung": "Kronkorken mit dem Finger über den Tisch in einen Becher schnipsen – Zielwasser hilft.",
+      "spieler": {
+        "min": 2,
+        "max": 8
+      },
+      "dauer": "10–20 Min.",
+      "material": [
+        "becher",
+        "sonstiges"
+      ],
+      "materialText": "Ein paar Kronkorken und ein Becher.",
+      "sauflevel": 1,
+      "ort": "drinnen",
+      "regeln": [
+        "Stellt einen Becher an das Ende des Tisches.",
+        "Jeder hat pro Runde drei Kronkorken und schnipst sie vom anderen Tischende in Richtung Becher.",
+        "Treffer in den Becher zählen 3 Punkte, ein Kronkorken, der den Becher berührt, zählt einen Punkt.",
+        "Nach fünf Runden gewinnt die höchste Punktzahl."
+      ],
+      "trinkregeln": [
+        "Kronkorken fällt vom Tisch: 1 Schluck.",
+        "Volltreffer: Verteile 2 Schlücke.",
+        "Wer am Ende Letzter ist, trinkt 3 Schlücke."
+      ]
+    },
+    {
+      "id": "tischcurling",
+      "name": "Tisch-Curling",
+      "icon": "🥌",
+      "kategorie": "becher",
+      "beschreibung": "Münzen oder Kronkorken über den Tisch gleiten lassen – wer am nächsten an der Kante liegt, gewinnt.",
+      "spieler": {
+        "min": 2,
+        "max": 8
+      },
+      "dauer": "15–30 Min.",
+      "material": [
+        "muenze"
+      ],
+      "materialText": "Pro Person eine Münze oder ein Kronkorken, ein langer, glatter Tisch.",
+      "sauflevel": 1,
+      "ort": "drinnen",
+      "regeln": [
+        "Alle stehen an einem Tischende. Ziel ist es, die eigene Münze möglichst nah an die gegenüberliegende Tischkante zu schubsen – ohne dass sie runterfällt.",
+        "Reihum schubst jeder einmal.",
+        "Fremde Münzen dürfen weggeschossen werden – auch runter vom Tisch.",
+        "Wenn alle geschubst haben, wird ausgewertet."
+      ],
+      "trinkregeln": [
+        "Münze am nächsten zur Kante: Verteile 3 Schlücke.",
+        "Münze vom Tisch gefallen: 2 Schlücke.",
+        "Münze steht über die Kante hinaus, ohne zu fallen: Alle anderen trinken einen Schluck."
+      ]
+    },
+    {
+      "id": "untergang",
+      "name": "Untergang",
+      "alias": [
+        "Schiff versenken"
+      ],
+      "icon": "🚢",
+      "kategorie": "becher",
+      "beschreibung": "Ein kleines Glas schwimmt in einem großen – reihum wird nachgegossen, bis es sinkt.",
+      "spieler": {
+        "min": 3,
+        "max": 10
+      },
+      "dauer": "10–20 Min.",
+      "material": [
+        "becher"
+      ],
+      "materialText": "Ein großer Krug oder eine Schüssel, ein kleines Glas, das darin schwimmt, Getränke zum Nachgießen.",
+      "sauflevel": 3,
+      "ort": "drinnen",
+      "regeln": [
+        "Füllt den Krug etwa zur Hälfte. Setzt das kleine Glas leer obendrauf, sodass es schwimmt.",
+        "Reihum gießt jeder etwas aus dem eigenen Glas in das schwimmende Glas – viel oder wenig, ganz nach Mut.",
+        "Wer das kleine Glas zum Sinken bringt, hat verloren."
+      ],
+      "trinkregeln": [
+        "Wer das Glas versenkt, fischt es heraus und trinkt es aus.",
+        "Wer weniger als einen sichtbaren Schluck nachgießt, trinkt zur Strafe einen Schluck.",
+        "Wer etwas verschüttet, trinkt einen Schluck."
+      ],
+      "tipps": [
+        "Kleines Glas nur so groß, dass man es auch wirklich austrinken will."
+      ],
+      "afModus": "getraenk"
+    },
+    {
+      "id": "flaschenflip",
+      "name": "Flaschenflip",
+      "alias": [
+        "Bottle Flip"
+      ],
+      "icon": "🧴",
+      "kategorie": "becher",
+      "beschreibung": "Eine halbvolle Flasche in die Luft werfen, sodass sie aufrecht landet.",
+      "spieler": {
+        "min": 2,
+        "max": 12
+      },
+      "dauer": "10–20 Min.",
+      "material": [
+        "flasche"
+      ],
+      "materialText": "Eine Plastikflasche, etwa zu einem Drittel mit Wasser gefüllt.",
+      "sauflevel": 1,
+      "ort": "beides",
+      "regeln": [
+        "Reihum wirft jeder die Flasche einmal so, dass sie sich in der Luft dreht.",
+        "Landet sie aufrecht auf dem Boden, gilt der Wurf.",
+        "Landet sie auf dem Deckel, ist das ein Meisterwurf."
+      ],
+      "trinkregeln": [
+        "Aufrecht gelandet: Verteile 2 Schlücke.",
+        "Auf dem Deckel gelandet: Alle anderen trinken 2 Schlücke.",
+        "Wer dreimal hintereinander verfehlt, trinkt einen Schluck."
+      ]
+    },
+    {
+      "id": "kopfoderzahl",
+      "name": "Kopf oder Zahl reihum",
+      "icon": "🪙",
+      "kategorie": "becher",
+      "beschreibung": "Jeder tippt, die Münze fliegt – wer falsch liegt, trinkt. Simpel, aber gemein.",
+      "spieler": {
+        "min": 2,
+        "max": 20
+      },
+      "dauer": "5–15 Min.",
+      "material": [
+        "muenze"
+      ],
+      "materialText": "Eine Münze oder den Münzwurf der App.",
+      "sauflevel": 1,
+      "ort": "beides",
+      "hilfsmittel": [
+        "muenze"
+      ],
+      "regeln": [
+        "Eine Person wirft die Münze. Vorher tippen alle laut: Kopf oder Zahl.",
+        "Wer richtig liegt, bleibt in der Runde. Wer falsch liegt, scheidet für diese Runde aus.",
+        "Es wird weitergeworfen, bis nur noch eine Person übrig ist.",
+        "Danach wechselt die werfende Person."
+      ],
+      "trinkregeln": [
+        "Wer ausscheidet: 1 Schluck.",
+        "Wer als Letzter übrig bleibt: Verteile so viele Schlücke, wie Leute mitgespielt haben (höchstens 5).",
+        "Scheiden alle gleichzeitig aus, trinkt die werfende Person."
+      ]
+    },
+    {
+      "id": "aufsetzer",
+      "name": "Aufsetzer",
+      "alias": [
+        "Bounce"
+      ],
+      "icon": "🏀",
+      "kategorie": "becher",
+      "beschreibung": "Einen Tischtennisball mit genau einem Aufsetzer in den Becher bringen – reihum, immer schwerer.",
+      "spieler": {
+        "min": 2,
+        "max": 10
+      },
+      "dauer": "10–20 Min.",
+      "material": [
+        "becher",
+        "ball"
+      ],
+      "materialText": "Ein Becher und ein Tischtennisball.",
+      "sauflevel": 1,
+      "ort": "drinnen",
+      "regeln": [
+        "Ein Becher steht in der Tischmitte.",
+        "Wer dran ist, lässt den Ball genau einmal auf dem Tisch aufsetzen und versucht, damit den Becher zu treffen.",
+        "Trifft jemand, rückt der Becher eine Handbreite weiter weg.",
+        "Wer trifft, bleibt dran, bis er verfehlt."
+      ],
+      "trinkregeln": [
+        "Treffer: Verteile einen Schluck pro Handbreite Abstand vom Start.",
+        "Kein Aufsetzer oder mehr als einer: 1 Schluck.",
+        "Ball landet in einem fremden Glas: Diese Person trinkt ihr Glas aus und wirft als Nächstes."
+      ]
+    },
+    {
+      "id": "muenzturm",
+      "name": "Münzturm",
+      "icon": "🗼",
+      "kategorie": "becher",
+      "beschreibung": "Reihum Münzen auf einen Glasrand stapeln, bis der Turm kippt.",
+      "spieler": {
+        "min": 2,
+        "max": 8
+      },
+      "dauer": "10–15 Min.",
+      "material": [
+        "muenze",
+        "becher"
+      ],
+      "materialText": "Ein Glas und ein Haufen Münzen.",
+      "sauflevel": 1,
+      "ort": "drinnen",
+      "regeln": [
+        "Legt eine Münze flach auf ein leeres Glas, das kopfüber auf dem Tisch steht.",
+        "Reihum legt jeder eine weitere Münze auf den Turm – irgendwo, solange sie liegen bleibt.",
+        "Wer den Turm zum Einsturz bringt, hat verloren."
+      ],
+      "trinkregeln": [
+        "Turm umgeworfen: einen Schluck pro herabgefallener Münze (höchstens 5).",
+        "Wer eine Münze freihändig auf die Kante stellt, verteilt 3 Schlücke."
+      ]
+    },
+    {
+      "id": "kloetzchenkrieg",
+      "name": "Klötzchenkrieg",
+      "alias": [
+        "Wikingerschach-Variante",
+        "Kubb"
+      ],
+      "icon": "🪵",
+      "kategorie": "outdoor",
+      "beschreibung": "Holzklötze umwerfen wie beim Wikingerschach – mit Trinkregeln für jeden Treffer und jede Pleite.",
+      "spieler": {
+        "min": 2,
+        "max": 12
+      },
+      "dauer": "30–60 Min.",
+      "material": [
+        "sonstiges"
+      ],
+      "materialText": "Ein Wikingerschach-Set (10 Klötze, 6 Wurfhölzer, 1 König, 4 Eckstäbe) und eine Wiese.",
+      "sauflevel": 2,
+      "ort": "draussen",
+      "regeln": [
+        "Steckt ein Spielfeld von etwa 5 × 8 Metern ab. An jeder kurzen Seite stehen fünf Klötze, der König steht in der Mitte.",
+        "Team A wirft mit sechs Wurfhölzern von unten (senkrecht drehend, nicht seitlich) auf die Klötze von Team B.",
+        "Umgeworfene Klötze wirft Team B anschließend in die gegnerische Hälfte, wo sie aufgestellt werden.",
+        "Jetzt wirft Team B: Zuerst müssen die Klötze im eigenen Feld fallen, dann erst die an der Grundlinie.",
+        "Wer alle gegnerischen Klötze umgeworfen hat, darf auf den König werfen. Fällt der König, ist das Spiel gewonnen.",
+        "Wird der König zu früh umgeworfen, hat das werfende Team sofort verloren."
+      ],
+      "trinkregeln": [
+        "Wurf, der gar nichts trifft: 1 Schluck für den Werfer.",
+        "Zwei Klötze mit einem Wurf: Verteile 2 Schlücke an das andere Team.",
+        "König zu früh umgeworfen: Das ganze Team trinkt sein Glas aus.",
+        "Das Verliererteam trinkt am Ende 3 Schlücke pro Person."
+      ],
+      "tipps": [
+        "Getränke weit weg vom Spielfeld abstellen – Wurfhölzer sind schwerer, als man denkt."
+      ]
+    },
+    {
+      "id": "bierkastenlauf",
+      "name": "Bierkastenlauf",
+      "alias": [
+        "Bierwanderung"
+      ],
+      "icon": "🚶",
+      "kategorie": "outdoor",
+      "beschreibung": "Eine Wanderung mit dem Kasten im Gepäck – Ziel ist erreicht, wenn beides leer ist: der Weg und der Kasten.",
+      "spieler": {
+        "min": 4,
+        "max": 20
+      },
+      "dauer": "2–4 Std.",
+      "material": [
+        "sonstiges"
+      ],
+      "materialText": "Ein Getränkekasten pro Team (gern gemischt mit Wasser und Limo), festes Schuhwerk, eine Route.",
+      "sauflevel": 3,
+      "ort": "draussen",
+      "afModus": "getraenk",
+      "regeln": [
+        "Bildet Teams von zwei bis vier Leuten. Jedes Team bekommt einen Kasten.",
+        "Legt eine Strecke fest – am besten ein Rundweg mit Rastplätzen, abseits von Straßen.",
+        "Der Kasten wird abwechselnd getragen. Wer trägt, darf nicht trinken.",
+        "An jedem Kilometer (oder jedem Wegweiser) wird angehalten und angestoßen.",
+        "Leere Flaschen bleiben im Kasten, nichts wird liegen gelassen.",
+        "Gewonnen hat das Team, das am Ziel ankommt – mit leerem Kasten und vollzählig."
+      ],
+      "trinkregeln": [
+        "Bei jedem Halt trinkt jede Person einen Schluck.",
+        "Wer den Kasten absetzt, ohne dass ein Halt ansteht, trinkt einen Schluck.",
+        "Wer etwas wegwirft, trägt den Kasten die nächsten zwei Abschnitte allein."
+      ],
+      "varianten": [
+        "Gemischter Kasten: Die Hälfte der Flaschen ist Wasser – wer eine zieht, hat Glück."
+      ],
+      "tipps": [
+        "Unterwegs ausreichend Wasser trinken und Snacks einpacken. Und: Am Ziel nicht mehr selbst fahren."
+      ]
+    },
+    {
+      "id": "flaschenfrisbee",
+      "name": "Flaschenfrisbee",
+      "alias": [
+        "Polish Horseshoes"
+      ],
+      "icon": "🥏",
+      "kategorie": "outdoor",
+      "beschreibung": "Mit dem Frisbee eine Flasche von einer Stange werfen – die andere Seite muss sie retten.",
+      "spieler": {
+        "min": 4,
+        "max": 4
+      },
+      "dauer": "20–40 Min.",
+      "material": [
+        "flasche",
+        "sonstiges"
+      ],
+      "materialText": "Ein Frisbee, zwei Stangen oder Stöcke, zwei leere Flaschen.",
+      "sauflevel": 2,
+      "ort": "draussen",
+      "regeln": [
+        "Steckt zwei Stangen etwa 10 Meter voneinander entfernt in den Boden. Auf jede kommt eine leere Flasche.",
+        "Zwei Teams à zwei Personen stehen jeweils hinter einer Stange. In der Hand: das eigene Getränk.",
+        "Abwechselnd wird das Frisbee auf die gegnerische Stange geworfen.",
+        "Das verteidigende Team darf das Frisbee nur mit einer Hand fangen (die andere hält das Getränk) und muss die Flasche fangen, bevor sie den Boden berührt.",
+        "Punkte: Flasche fällt und landet am Boden = 2 Punkte. Stange getroffen, Flasche bleibt = 1 Punkt. Frisbee nicht gefangen, obwohl fangbar = 1 Punkt.",
+        "Wer zuerst 21 Punkte hat, gewinnt."
+      ],
+      "trinkregeln": [
+        "Wer das Getränk fallen lässt oder verschüttet: großer Schluck.",
+        "Das verteidigende Team trinkt bei jedem gegnerischen Punkt einen Schluck.",
+        "Das Verliererteam trinkt zum Schluss das Glas aus."
+      ]
+    },
+    {
+      "id": "sackwurf",
+      "name": "Sackwurf",
+      "alias": [
+        "Cornhole"
+      ],
+      "icon": "🎒",
+      "kategorie": "outdoor",
+      "beschreibung": "Säckchen auf ein schräges Brett mit Loch werfen – drinnen ist besser als drauf.",
+      "spieler": {
+        "min": 2,
+        "max": 4
+      },
+      "dauer": "20–30 Min.",
+      "material": [
+        "sonstiges"
+      ],
+      "materialText": "Zwei Cornhole-Bretter und acht Säckchen (oder selbst gebaut: Brett mit Loch und Reissäckchen).",
+      "sauflevel": 1,
+      "ort": "draussen",
+      "regeln": [
+        "Die Bretter stehen etwa 8 Meter auseinander.",
+        "Abwechselnd werfen die Teams ihre vier Säckchen auf das gegenüberliegende Brett.",
+        "Ein Säckchen auf dem Brett zählt 1 Punkt, eines im Loch 3 Punkte.",
+        "Pro Runde zählt nur die Differenz: Wer mehr hat, bekommt die Differenz gutgeschrieben.",
+        "Wer zuerst genau 21 Punkte erreicht, gewinnt."
+      ],
+      "trinkregeln": [
+        "Pro Punkt Differenz am Rundenende trinkt das unterlegene Team einen Schluck (höchstens 4).",
+        "Säckchen im Loch: Verteile einen Schluck.",
+        "Alle vier Säckchen einer Runde neben dem Brett: Glas austrinken."
+      ]
+    },
+    {
+      "id": "trinkboule",
+      "name": "Trink-Boule",
+      "alias": [
+        "Boccia",
+        "Pétanque"
+      ],
+      "icon": "⚪",
+      "kategorie": "outdoor",
+      "beschreibung": "Kugeln möglichst nah an die kleine Zielkugel werfen – ein entspanntes Sommerspiel mit Schluck-Wertung.",
+      "spieler": {
+        "min": 2,
+        "max": 6
+      },
+      "dauer": "30–60 Min.",
+      "material": [
+        "ball"
+      ],
+      "materialText": "Ein Boule- oder Boccia-Set.",
+      "sauflevel": 1,
+      "ort": "draussen",
+      "regeln": [
+        "Eine Person wirft die kleine Zielkugel 6–10 Meter weit.",
+        "Dann wirft sie ihre erste Kugel möglichst nah heran.",
+        "Das andere Team wirft so lange, bis es näher dran liegt oder keine Kugeln mehr hat. Dann ist wieder das erste Team dran.",
+        "Sind alle Kugeln geworfen, bekommt das Team mit der nächsten Kugel einen Punkt pro Kugel, die näher liegt als die beste gegnerische.",
+        "Wer zuerst 13 Punkte hat, gewinnt."
+      ],
+      "trinkregeln": [
+        "Das unterlegene Team trinkt pro gegnerischem Punkt einen Schluck.",
+        "Wer die Zielkugel direkt trifft und sie verschiebt, trinkt einen Schluck.",
+        "Eine Kugel, die die Zielkugel berührt („Kuss“), erlaubt es, 2 Schlücke zu verteilen."
+      ],
+      "tipps": [
+        "Getränke im Schatten parken – das Spiel dauert gern länger als gedacht."
+      ]
+    },
+    {
+      "id": "becherstaffel",
+      "name": "Becherstaffel",
+      "icon": "🏃‍♀️",
+      "kategorie": "outdoor",
+      "beschreibung": "Staffellauf mit Becher auf dem Kopf – wer verschüttet, muss nachfüllen.",
+      "spieler": {
+        "min": 6,
+        "max": 20
+      },
+      "dauer": "10–20 Min.",
+      "material": [
+        "becher"
+      ],
+      "materialText": "Pro Team ein Becher und ein Getränk zum Nachfüllen, eine Wiese.",
+      "sauflevel": 1,
+      "ort": "draussen",
+      "afModus": "getraenk",
+      "regeln": [
+        "Bildet zwei oder mehr Teams. Markiert eine Wendemarke etwa 15 Meter entfernt.",
+        "Die erste Person jedes Teams balanciert einen halbvollen Becher auf dem Kopf (Hände weg!) zur Wendemarke und zurück.",
+        "Fällt der Becher, wird er nachgefüllt und an derselben Stelle weitergelaufen.",
+        "Zurück im Ziel: Becher übergeben, nächste Person läuft.",
+        "Das Team, dessen Letzter zuerst ankommt, gewinnt."
+      ],
+      "trinkregeln": [
+        "Wer im Ziel ankommt, trinkt den Becher leer und füllt ihn für die nächste Person auf.",
+        "Das Verliererteam trinkt zusätzlich einen Schluck pro Person.",
+        "Wer mit den Händen nachhilft, trinkt 2 Schlücke."
+      ]
+    },
+    {
+      "id": "elfmeterkoenig",
+      "name": "Elfmeterkönig",
+      "icon": "⚽",
+      "kategorie": "outdoor",
+      "beschreibung": "Elfmeterschießen mit wechselnden Torhütern – wer verschießt, trinkt.",
+      "spieler": {
+        "min": 3,
+        "max": 12
+      },
+      "dauer": "15–30 Min.",
+      "material": [
+        "ball"
+      ],
+      "materialText": "Ein Fußball und ein Tor (zwei Rucksäcke als Pfosten reichen).",
+      "sauflevel": 1,
+      "ort": "draussen",
+      "regeln": [
+        "Eine Person steht im Tor, alle anderen schießen nacheinander aus etwa neun Metern.",
+        "Wer trifft, bleibt im Spiel. Wer verschießt oder gehalten wird, wechselt ins Tor.",
+        "Wer drei Schüsse in Folge hält, darf sich einen Elfmeter-Schützen aussuchen, der als Nächstes ins Tor muss."
+      ],
+      "trinkregeln": [
+        "Verschossen (daneben oder drüber): 2 Schlücke.",
+        "Gehalten: Der Schütze trinkt einen Schluck, der Torhüter verteilt einen.",
+        "Wer ins Tor trifft, obwohl er rückwärts oder mit links schießt (vorher ansagen), verteilt 3 Schlücke."
+      ]
+    },
+    {
+      "id": "leiterwurf",
+      "name": "Leiterwurf",
+      "alias": [
+        "Ladder Golf",
+        "Leitergolf"
+      ],
+      "icon": "🪜",
+      "kategorie": "outdoor",
+      "beschreibung": "Zwei Bälle an einer Schnur so werfen, dass sie sich um die Sprossen einer kleinen Leiter wickeln.",
+      "spieler": {
+        "min": 2,
+        "max": 4
+      },
+      "dauer": "20–30 Min.",
+      "material": [
+        "sonstiges"
+      ],
+      "materialText": "Ein Leiterwurf-Set (Leiter mit drei Sprossen und Bolas aus zwei Bällen an einer Schnur).",
+      "sauflevel": 1,
+      "ort": "draussen",
+      "regeln": [
+        "Die Leiter steht etwa 5 Meter entfernt. Jede Person hat drei Bolas.",
+        "Abwechselnd wird geworfen. Ziel: Die Bolas sollen sich um eine Sprosse wickeln.",
+        "Oberste Sprosse = 3 Punkte, mittlere = 2, unterste = 1.",
+        "Wer zuerst genau 21 Punkte erreicht, gewinnt. Wer drüber kommt, fällt auf 13 zurück."
+      ],
+      "trinkregeln": [
+        "Alle drei Bolas einer Runde verfehlt: 2 Schlücke.",
+        "Eine fremde Bola von der Sprosse geschossen: Verteile einen Schluck.",
+        "Über 21 gekommen: 3 Schlücke."
+      ]
+    },
+    {
+      "id": "klotzturm",
+      "name": "Klotzturm",
+      "alias": [
+        "Wackelturm"
+      ],
+      "icon": "🧱",
+      "kategorie": "outdoor",
+      "beschreibung": "Holzklötze aus einem Turm ziehen und oben drauflegen – auf jedem Klotz steht eine Aufgabe.",
+      "spieler": {
+        "min": 2,
+        "max": 10
+      },
+      "dauer": "20–40 Min.",
+      "material": [
+        "sonstiges",
+        "stift"
+      ],
+      "materialText": "Ein Stapelturm-Spiel aus Holzklötzen (gern in groß für den Garten) und ein wasserfester Stift.",
+      "sauflevel": 2,
+      "ort": "beides",
+      "regeln": [
+        "Vor dem ersten Spiel beschriftet ihr einige Klötze mit kleinen Aufgaben oder Regeln, z. B. „Verteile 2“, „Alle trinken“, „Neue Regel“, „Kompliment an links“.",
+        "Baut den Turm auf: Lagen aus je drei Klötzen, jede Lage quer zur vorherigen.",
+        "Reihum zieht jeder einen Klotz aus dem Turm – nur mit einer Hand – und legt ihn oben drauf.",
+        "Steht etwas auf dem Klotz, wird es sofort erledigt.",
+        "Wer den Turm zum Einsturz bringt, hat verloren."
+      ],
+      "trinkregeln": [
+        "Die Aufgabe auf dem Klotz gilt sofort.",
+        "Turm umgeworfen: Glas austrinken.",
+        "Wer mit zwei Händen hilft, trinkt einen Schluck."
+      ],
+      "tipps": [
+        "Beschriftet nur jeden dritten Klotz – sonst kommt keiner mehr zum Bauen."
+      ]
+    },
+    {
+      "id": "dosenwerfen",
+      "name": "Dosenwerfen",
+      "icon": "🥫",
+      "kategorie": "outdoor",
+      "beschreibung": "Eine Dosenpyramide wie auf dem Rummel – mit Schlücken statt Plüschtieren als Preis.",
+      "spieler": {
+        "min": 2,
+        "max": 15
+      },
+      "dauer": "15–30 Min.",
+      "material": [
+        "ball",
+        "sonstiges"
+      ],
+      "materialText": "Zehn leere Dosen und drei weiche Bälle.",
+      "sauflevel": 1,
+      "ort": "draussen",
+      "regeln": [
+        "Baut aus den leeren Dosen eine Pyramide (4-3-2-1) auf einem Tisch oder einer Kiste.",
+        "Jede Person hat drei Würfe aus etwa vier Metern.",
+        "Gezählt werden alle Dosen, die vom Tisch gefallen sind.",
+        "Danach wird neu aufgebaut. Wer die meisten Dosen schafft, ist Rummelkönig."
+      ],
+      "trinkregeln": [
+        "Keine einzige Dose: 2 Schlücke.",
+        "Alle zehn Dosen mit drei Würfen: Verteile 5 Schlücke.",
+        "Alle zehn mit einem Wurf: Alle trinken auf dich."
+      ]
+    },
+    {
+      "id": "grillregeln",
+      "name": "Grillabend-Regeln",
+      "icon": "🍖",
+      "kategorie": "outdoor",
+      "beschreibung": "Ein ganzer Grillabend als Spiel: Bestimmte Momente lösen Schlücke aus.",
+      "spieler": {
+        "min": 3,
+        "max": 30
+      },
+      "dauer": "läuft nebenbei",
+      "material": [
+        "nichts"
+      ],
+      "materialText": "Ein Grill und gute Laune.",
+      "sauflevel": 1,
+      "ort": "draussen",
+      "regeln": [
+        "Zu Beginn des Abends werden die Regeln vorgelesen.",
+        "Wer einen Regelfall bemerkt, ruft laut „Grillgut!“ – und die betroffene Person trinkt.",
+        "Die Person am Grill ist Grillmeister und darf jede Stunde eine neue Regel hinzufügen."
+      ],
+      "trinkregeln": [
+        "Jemand sagt „Ist das schon durch?“: 1 Schluck.",
+        "Etwas fällt durch den Rost: Der Grillmeister trinkt einen Schluck.",
+        "Wer dem Grillmeister ungefragt Tipps gibt: 2 Schlücke.",
+        "Eine Wespe landet auf einem Glas: Der Besitzer trinkt einen Schluck – vorher Wespe verscheuchen.",
+        "Jemand isst die letzte Wurst, ohne zu fragen: Er verteilt 2 Schlücke, weil er es verdient hat."
+      ]
+    },
+    {
+      "id": "deckelturm",
+      "name": "Deckelturm",
+      "icon": "🏗️",
+      "kategorie": "kneipe",
+      "beschreibung": "Bierdeckel reihum zu einem Turm stapeln – mit einem Schnipp, nicht mit der Hand.",
+      "spieler": {
+        "min": 2,
+        "max": 8
+      },
+      "dauer": "10–20 Min.",
+      "material": [
+        "bierdeckel"
+      ],
+      "materialText": "Ein Stapel Bierdeckel.",
+      "sauflevel": 1,
+      "ort": "drinnen",
+      "regeln": [
+        "Ein Bierdeckel liegt flach in der Tischmitte – das Fundament.",
+        "Reihum legt jeder einen Deckel an die Tischkante, schnippt ihn hoch, fängt ihn und legt ihn mit der Fanghand auf den Turm.",
+        "Wer nicht fängt, darf den Deckel nicht stapeln.",
+        "Wer den Turm umwirft oder einen Deckel darauf platziert, der wieder herunterfällt, hat verloren."
+      ],
+      "trinkregeln": [
+        "Turm umgeworfen: einen Schluck pro fünf Deckel im Turm (aufgerundet).",
+        "Nicht gefangen: 1 Schluck.",
+        "Wer den zwanzigsten Deckel auflegt, verteilt 3 Schlücke."
+      ]
+    },
+    {
+      "id": "deckelwurf",
+      "name": "Deckel-Zielwurf",
+      "icon": "🎯",
+      "kategorie": "kneipe",
+      "beschreibung": "Bierdeckel wie Frisbees in ein Ziel werfen – ein leerer Krug, ein Hut, ein Eimer.",
+      "spieler": {
+        "min": 2,
+        "max": 10
+      },
+      "dauer": "10–20 Min.",
+      "material": [
+        "bierdeckel",
+        "becher"
+      ],
+      "materialText": "Fünf Bierdeckel pro Person und ein Ziel (leerer Krug, Eimer, Hut).",
+      "sauflevel": 1,
+      "ort": "drinnen",
+      "regeln": [
+        "Stellt das Ziel in etwa zwei bis drei Metern Entfernung auf (bitte nicht neben fremde Tische).",
+        "Jede Person wirft ihre fünf Deckel nacheinander.",
+        "Treffer ins Ziel = 2 Punkte, Deckel lehnt am Ziel = 1 Punkt.",
+        "Nach drei Runden gewinnt die höchste Punktzahl."
+      ],
+      "trinkregeln": [
+        "Kein einziger Treffer in einer Runde: 2 Schlücke.",
+        "Treffer: Verteile einen Schluck.",
+        "Wer jemanden aus Versehen trifft, gibt eine Runde Wasser aus."
+      ]
+    },
+    {
+      "id": "deckelstirn",
+      "name": "Deckel-Stirn",
+      "alias": [
+        "Wer bin ich?"
+      ],
+      "icon": "🤨",
+      "kategorie": "kneipe",
+      "beschreibung": "Ein Name auf dem Bierdeckel an der Stirn – und nur Ja-Nein-Fragen, um herauszufinden, wer man ist.",
+      "spieler": {
+        "min": 3,
+        "max": 10
+      },
+      "dauer": "20–40 Min.",
+      "material": [
+        "bierdeckel",
+        "stift"
+      ],
+      "materialText": "Ein Bierdeckel und ein Stift pro Person.",
+      "sauflevel": 1,
+      "ort": "drinnen",
+      "regeln": [
+        "Jede Person schreibt heimlich eine berühmte Person oder Figur auf einen Bierdeckel und gibt ihn der Person links.",
+        "Die Person klemmt den Deckel, ohne draufzuschauen, an die Stirn (z. B. unter ein Stirnband oder Basecap – oder hält ihn einfach hin).",
+        "Reihum stellt jeder Ja-Nein-Fragen über die eigene Figur: „Bin ich eine echte Person?“",
+        "Bei „Ja“ darfst du weiterfragen, bei „Nein“ ist die nächste Person dran.",
+        "Wer seine Figur errät, ist fertig und darf zuschauen."
+      ],
+      "trinkregeln": [
+        "Jedes „Nein“: 1 Schluck.",
+        "Wer seine Figur errät, verteilt 3 Schlücke.",
+        "Die letzte Person, die noch rätselt, trinkt ihr Glas aus."
+      ]
+    },
+    {
+      "id": "fussballabend",
+      "name": "Fußballabend-Regeln",
+      "icon": "📺",
+      "kategorie": "kneipe",
+      "beschreibung": "Neunzig Minuten plus Nachspielzeit – mit Schlücken für jede Ecke, Karte und Schwalbe.",
+      "spieler": {
+        "min": 2,
+        "max": 30
+      },
+      "dauer": "ca. 2 Std.",
+      "material": [
+        "tv"
+      ],
+      "materialText": "Ein Fußballspiel im Fernsehen oder auf der Leinwand.",
+      "sauflevel": 2,
+      "ort": "drinnen",
+      "regeln": [
+        "Jede Person sucht sich vor dem Anpfiff ein Team aus (oder lost).",
+        "Lest die Trinkregeln vor und entscheidet, welche gelten sollen.",
+        "In der Halbzeitpause wird nicht getrunken – nur nachgefüllt und Wasser getankt."
+      ],
+      "trinkregeln": [
+        "Tor deines Teams: Verteile 3 Schlücke an die Fans des anderen Teams.",
+        "Gegentor: 2 Schlücke.",
+        "Gelbe Karte gegen dein Team: 1 Schluck. Rote Karte: 3 Schlücke.",
+        "Schwalbe (alle sind sich einig): Die Fans des Fallenden trinken einen Schluck.",
+        "Der Kommentator sagt eine Floskel wie „Das Runde muss ins Eckige“: alle einen Schluck.",
+        "Elfmeter: Fans des schießenden Teams halten das Glas hoch. Trifft er, trinken die anderen 2 Schlücke. Verschießt er, umgekehrt."
+      ],
+      "tipps": [
+        "Bei einem Torfestival lieber die Regel für Tore auf einen Schluck senken."
+      ]
+    },
+    {
+      "id": "sonntagskrimi",
+      "name": "Sonntagskrimi-Regeln",
+      "icon": "🔍",
+      "kategorie": "kneipe",
+      "beschreibung": "Ermitteln, raten, trinken: Regeln für den Krimi am Sonntagabend.",
+      "spieler": {
+        "min": 2,
+        "max": 15
+      },
+      "dauer": "ca. 90 Min.",
+      "material": [
+        "tv"
+      ],
+      "materialText": "Ein Fernsehkrimi und eine Couch.",
+      "sauflevel": 1,
+      "ort": "drinnen",
+      "regeln": [
+        "Vor Beginn tippt jeder, wer am Ende der Täter ist – sobald alle Verdächtigen eingeführt sind, spätestens nach 20 Minuten.",
+        "Tipps werden aufgeschrieben oder laut gesagt und dürfen nicht mehr geändert werden.",
+        "Während des Films gelten die Trinkregeln.",
+        "Am Ende wird aufgelöst."
+      ],
+      "trinkregeln": [
+        "Jemand sagt „Wo waren Sie gestern Abend zwischen …“: 1 Schluck.",
+        "Die Kommissare essen oder trinken etwas im Dienst: 1 Schluck.",
+        "Ein Handy klingelt in einer ernsten Szene: 1 Schluck.",
+        "Eine Leiche wird gefunden: alle einen Schluck.",
+        "Wer am Ende den Täter richtig getippt hat, verteilt 3 Schlücke. Wer falsch lag, trinkt einen."
+      ]
+    },
+    {
+      "id": "trashtv",
+      "name": "Trash-TV-Abend",
+      "icon": "💅",
+      "kategorie": "kneipe",
+      "beschreibung": "Castingshows, Dating-Formate, Reality-TV – endlich ein Grund, genau hinzuschauen.",
+      "spieler": {
+        "min": 2,
+        "max": 15
+      },
+      "dauer": "Sendungslänge",
+      "material": [
+        "tv"
+      ],
+      "materialText": "Eine Reality-Show nach Wahl.",
+      "sauflevel": 2,
+      "ort": "drinnen",
+      "regeln": [
+        "Jede Person sucht sich vor der Sendung einen Kandidaten oder eine Kandidatin aus.",
+        "Die Trinkregeln gelten für alle, die Favoriten-Regeln nur für die jeweiligen Fans.",
+        "Fliegt dein Favorit raus, suchst du dir für den Rest des Abends einen neuen."
+      ],
+      "trinkregeln": [
+        "Jemand weint: 1 Schluck für alle.",
+        "Dramatische Musik mit Zeitlupe: 1 Schluck.",
+        "Jemand sagt „Ich bin nicht hier, um Freunde zu finden“ oder etwas Ähnliches: 2 Schlücke.",
+        "Dein Favorit kommt in einem Einspieler zu Wort: 1 Schluck.",
+        "Dein Favorit fliegt raus: Glas austrinken und trauern.",
+        "Werbepause: Wasser holen. Ja, das ist eine Regel."
+      ]
+    },
+    {
+      "id": "liedwort",
+      "name": "Liedwort",
+      "icon": "🎵",
+      "kategorie": "kneipe",
+      "beschreibung": "Ein Lied, ein Wort: Jedes Mal, wenn es im Text vorkommt, wird getrunken.",
+      "spieler": {
+        "min": 2,
+        "max": 30
+      },
+      "dauer": "3–5 Min. pro Lied",
+      "material": [
+        "tv"
+      ],
+      "materialText": "Musik von Handy, Box oder Jukebox.",
+      "sauflevel": 2,
+      "ort": "beides",
+      "regeln": [
+        "Sucht ein Lied aus, in dem ein Wort besonders oft vorkommt (z. B. ein Liebeslied mit „Liebe“ oder ein Partyhit mit „heute“).",
+        "Legt das Trinkwort fest – oder verteilt zwei Wörter auf zwei Gruppen.",
+        "Lied abspielen und genau zuhören.",
+        "Nach dem Lied wählt die nächste Person ein neues Lied und Wort."
+      ],
+      "trinkregeln": [
+        "Bei jedem Vorkommen des Worts: ein kleiner Schluck.",
+        "Zwei Gruppen: Jede Gruppe trinkt nur bei ihrem Wort.",
+        "Wer bei einem falschen Wort trinkt, trinkt gleich noch einen hinterher."
+      ],
+      "tipps": [
+        "Wählt keine Lieder, in denen das Wort 80-mal vorkommt. Oder wählt sie bewusst – aber dann mit Mini-Schlücken."
+      ]
+    },
+    {
+      "id": "kneipenbingo",
+      "name": "Kneipenbingo",
+      "icon": "🎱",
+      "kategorie": "kneipe",
+      "beschreibung": "Ein Bingo-Feld mit typischen Kneipenmomenten – wer zuerst eine Reihe hat, ruft „Bingo!“.",
+      "spieler": {
+        "min": 2,
+        "max": 15
+      },
+      "dauer": "1–3 Std.",
+      "material": [
+        "stift",
+        "bierdeckel"
+      ],
+      "materialText": "Ein Bierdeckel (Rückseite) und ein Stift pro Person.",
+      "sauflevel": 1,
+      "ort": "drinnen",
+      "regeln": [
+        "Jeder zeichnet ein 3×3-Raster auf die Rückseite seines Bierdeckels.",
+        "In jedes Feld kommt ein Kneipenmoment, der heute passieren könnte, z. B. „Jemand singt mit“, „Ein Glas zerbricht“, „Jemand fragt nach dem WLAN“, „Ein Hund kommt rein“, „Jemand bestellt das Falsche“.",
+        "Passiert etwas aus deinem Feld, streichst du es durch.",
+        "Wer zuerst eine Reihe (waagerecht, senkrecht oder diagonal) hat, ruft „Bingo!“."
+      ],
+      "trinkregeln": [
+        "Wer ein Feld durchstreicht, darf einen Schluck verteilen.",
+        "Bingo: Alle anderen trinken 2 Schlücke.",
+        "Falsches Bingo: 3 Schlücke und das Feld wird wieder freigegeben."
+      ]
+    },
+    {
+      "id": "kneipengolf",
+      "name": "Kneipengolf",
+      "alias": [
+        "Pub Golf"
+      ],
+      "icon": "⛳",
+      "kategorie": "kneipe",
+      "beschreibung": "Eine Kneipentour als Golfrunde: neun Stationen, ein Getränk pro Loch, möglichst wenige Schlücke.",
+      "spieler": {
+        "min": 2,
+        "max": 12
+      },
+      "dauer": "3–5 Std.",
+      "material": [
+        "stift"
+      ],
+      "materialText": "Eine Scorekarte (Zettel), Stift und eine Route mit mehreren Kneipen oder Stationen.",
+      "sauflevel": 3,
+      "ort": "beides",
+      "regeln": [
+        "Plant eine Route mit bis zu neun „Löchern“ – das können Kneipen, Kioske oder Stationen bei Freunden sein.",
+        "Für jedes Loch wird ein Getränk festgelegt und ein „Par“: die Anzahl Schlücke, in denen es getrunken werden soll (z. B. kleines Bier = Par 3, Wasser = Par 2, Limo = Par 2).",
+        "Jede Person schreibt auf, wie viele Schlücke sie gebraucht hat.",
+        "Am Ende gewinnt die niedrigste Gesamtzahl – wie beim Golf.",
+        "Mindestens jedes dritte Loch ist Wasser oder etwas Alkoholfreies."
+      ],
+      "trinkregeln": [
+        "Jeder Schluck über Par: ein Strafpunkt auf der Karte.",
+        "Wer verschüttet, bekommt 2 Strafpunkte.",
+        "Wer auf die Toilette muss, bevor das Getränk leer ist: 1 Strafpunkt.",
+        "Wer ein Loch auslässt, bekommt Par plus 4 – keine Schande, nur Golf."
+      ],
+      "tipps": [
+        "Wasser-Löcher sind Pflicht, Essen auf halber Strecke auch. Und nach Hause geht's mit Bahn, Taxi oder zu Fuß."
+      ]
+    },
+    {
+      "id": "introraten",
+      "name": "Intro-Raten",
+      "icon": "🎶",
+      "kategorie": "kneipe",
+      "beschreibung": "Die ersten Sekunden eines Liedes – wer zuerst Titel oder Interpret ruft, verteilt.",
+      "spieler": {
+        "min": 3,
+        "max": 20
+      },
+      "dauer": "20–40 Min.",
+      "material": [
+        "handy"
+      ],
+      "materialText": "Ein Handy mit Musik und eine Box.",
+      "sauflevel": 1,
+      "ort": "beides",
+      "regeln": [
+        "Eine Person ist DJ und spielt immer nur die ersten fünf Sekunden eines Liedes.",
+        "Wer zuerst Titel oder Interpret weiß, ruft es laut.",
+        "Richtig: Punkt. Falsch: Nächste Person darf raten.",
+        "Nach zehn Liedern wechselt der DJ."
+      ],
+      "trinkregeln": [
+        "Titel UND Interpret richtig: Verteile 2 Schlücke.",
+        "Falsch geraten: 1 Schluck.",
+        "Errät niemand das Lied, trinkt der DJ einen Schluck für zu schwere Auswahl."
+      ],
+      "varianten": [
+        "Jahrzehnt-Runde: Nur Hits aus einem bestimmten Jahrzehnt."
+      ]
+    },
+    {
+      "id": "trinkspruchrunde",
+      "name": "Trinkspruch-Runde",
+      "icon": "🥂",
+      "kategorie": "kneipe",
+      "beschreibung": "Reihum muss jeder einen Trinkspruch bringen – gereimt, gefühlvoll oder völlig albern.",
+      "spieler": {
+        "min": 3,
+        "max": 20
+      },
+      "dauer": "10–20 Min.",
+      "material": [
+        "nichts"
+      ],
+      "sauflevel": 1,
+      "ort": "beides",
+      "regeln": [
+        "Reihum steht jeder auf und bringt einen Trinkspruch – auf die Runde, auf eine Person, auf das Wetter, auf was auch immer.",
+        "Die Gruppe bewertet jeden Spruch mit Daumen hoch oder runter.",
+        "Wiederholte Sprüche zählen nicht.",
+        "Am Ende wird der beste Trinkspruch gekürt."
+      ],
+      "trinkregeln": [
+        "Nach jedem Trinkspruch trinken alle einen Schluck.",
+        "Mehr Daumen runter als hoch: Der Redner trinkt einen Extra-Schluck.",
+        "Wer nichts einfällt, trinkt 2 Schlücke und darf es später nochmal versuchen.",
+        "Der beste Spruch des Abends darf für die nächste Runde Regeln festlegen."
+      ]
+    },
+    {
+      "id": "kennzeichenjagd",
+      "name": "Kennzeichen-Jagd",
+      "icon": "🚗",
+      "kategorie": "kneipe",
+      "beschreibung": "Auf dem Weg zur Party oder im Biergarten: Wer findet die seltensten Autokennzeichen?",
+      "spieler": {
+        "min": 2,
+        "max": 10
+      },
+      "dauer": "läuft nebenbei",
+      "material": [
+        "nichts"
+      ],
+      "sauflevel": 1,
+      "ort": "draussen",
+      "regeln": [
+        "Gespielt wird zu Fuß unterwegs oder im Biergarten mit Blick auf die Straße – nicht am Steuer.",
+        "Wer ein Kennzeichen aus einem anderen Land oder einer weit entfernten Stadt entdeckt, ruft es laut aus.",
+        "Die Gruppe entscheidet, ob es ein seltener Fund ist.",
+        "Bonus: Ein Kennzeichen, das ein lustiges Wort bildet, zählt doppelt."
+      ],
+      "trinkregeln": [
+        "Seltenes Kennzeichen entdeckt: Verteile einen Schluck.",
+        "Ausländisches Kennzeichen: Verteile 2 Schlücke.",
+        "Falsch erkannt (Ortskürzel nicht gewusst): 1 Schluck."
+      ]
+    },
+    {
+      "id": "tickendebombe",
+      "name": "Tickende Bombe",
+      "icon": "💣",
+      "kategorie": "handy",
+      "handy": "bombe",
+      "beschreibung": "Das Handy tickt, wandert von Hand zu Hand – und explodiert, wann es will.",
+      "spieler": {
+        "min": 3,
+        "max": 15
+      },
+      "dauer": "10–30 Min.",
+      "material": [
+        "handy"
+      ],
+      "materialText": "Nur ein Handy mit Ton.",
+      "sauflevel": 2,
+      "ort": "beides",
+      "regeln": [
+        "Die App zeigt eine Aufgabe, z. B. „Nenne Automarken“ oder „Wörter mit SCH“.",
+        "Tippt auf „Scharf machen“. Ab jetzt tickt die Bombe – wie lange, weiß niemand (20 bis 55 Sekunden).",
+        "Wer das Handy hält, nennt einen passenden Begriff und gibt es sofort an die nächste Person weiter.",
+        "Begriffe dürfen nicht doppelt genannt werden. Wer stockt, behält das Handy, bis ihm etwas einfällt.",
+        "Gegen Ende tickt es schneller. Wenn es knallt, hat verloren, wer das Handy gerade hält."
+      ],
+      "trinkregeln": [
+        "Wer bei der Explosion das Handy hält, trinkt 2 Schlücke.",
+        "Wer einen Begriff wiederholt und erwischt wird, trinkt einen Schluck und muss einen neuen nennen.",
+        "Wer das Handy wirft statt es zu reichen, trinkt 2 Schlücke – das Handy dankt."
+      ],
+      "tipps": [
+        "Lautstärke hoch – das Ticken macht den halben Spaß."
+      ]
+    },
+    {
+      "id": "reaktionsduell",
+      "name": "Reaktionsduell",
+      "icon": "⚡",
+      "kategorie": "handy",
+      "handy": "reaktion",
+      "beschreibung": "Zwei Leute, ein Handy in der Mitte: Wer zuerst tippt, wenn es grün wird, gewinnt.",
+      "spieler": {
+        "min": 2,
+        "max": 2
+      },
+      "dauer": "5–10 Min.",
+      "material": [
+        "handy"
+      ],
+      "materialText": "Ein Handy, flach zwischen zwei Personen gelegt.",
+      "sauflevel": 1,
+      "ort": "beides",
+      "regeln": [
+        "Legt das Handy flach zwischen euch. Jede Person hat ihre eigene Bildschirmhälfte – die obere steht für die gegenüberliegende Person auf dem Kopf.",
+        "Tippt auf „Start“. Beide Hälften werden dunkel: warten!",
+        "Nach ein paar Sekunden werden beide Hälften grün. Wer zuerst auf seine Hälfte tippt, gewinnt.",
+        "Wer zu früh tippt, verliert sofort (Fehlstart).",
+        "Spielt so viele Runden, wie ihr wollt – die App zählt mit."
+      ],
+      "trinkregeln": [
+        "Zu langsam: 1 Schluck.",
+        "Fehlstart: 2 Schlücke.",
+        "Wer fünf Duelle in Folge gewinnt, darf den nächsten Herausforderer bestimmen."
+      ],
+      "varianten": [
+        "Turnier: Alle spielen reihum gegeneinander, der Champion verteidigt seinen Platz."
+      ]
+    },
+    {
+      "id": "begriffeerklaeren",
+      "name": "Begriffe erklären",
+      "icon": "🗣️",
+      "kategorie": "handy",
+      "handy": "begriffe",
+      "beschreibung": "Gegen die Uhr Begriffe umschreiben, die anderen raten – wie viele schafft ihr?",
+      "spieler": {
+        "min": 3,
+        "max": 20
+      },
+      "dauer": "20–40 Min.",
+      "material": [
+        "handy"
+      ],
+      "materialText": "Ein Handy – die App hat über 150 Begriffe eingebaut.",
+      "sauflevel": 1,
+      "ort": "beides",
+      "regeln": [
+        "Eine Person ist Erklärer und hält das Handy so, dass nur sie den Bildschirm sieht.",
+        "Nach dem Start erscheint ein Begriff. Erkläre ihn, ohne das Wort selbst, Teile davon oder Übersetzungen zu benutzen.",
+        "Wird er erraten: „Erraten“ tippen. Zu schwer: „Weiter“ tippen.",
+        "Wenn die Zeit um ist (45, 60 oder 90 Sekunden), wertet die App aus.",
+        "Dann wandert das Handy zur nächsten Person."
+      ],
+      "trinkregeln": [
+        "Ab 10 erratenen Begriffen verteilt der Erklärer 5 Schlücke, ab 5 Begriffen 2 Schlücke.",
+        "Weniger als 5: Erklärer und Ratende trinken je 2 Schlücke.",
+        "Für übersprungene Begriffe trinkt der Erklärer einen Schluck pro Begriff (höchstens 3).",
+        "Wer das gesuchte Wort selbst ausspricht, trinkt 2 Schlücke."
+      ],
+      "varianten": [
+        "Teams: Zwei Teams wechseln sich ab, nur das eigene Team rät. Das Team mit weniger Begriffen trinkt.",
+        "Pantomime: Statt zu reden wird nur vorgespielt."
+      ]
+    },
+    {
+      "id": "zehnsekunden",
+      "name": "Zehn Sekunden",
+      "icon": "⏱️",
+      "kategorie": "handy",
+      "handy": "zehnsekunden",
+      "beschreibung": "Die Uhr bei genau 10,00 Sekunden stoppen – ohne hinzusehen.",
+      "spieler": {
+        "min": 2,
+        "max": 20
+      },
+      "dauer": "5–15 Min.",
+      "material": [
+        "handy"
+      ],
+      "materialText": "Ein Handy.",
+      "sauflevel": 1,
+      "ort": "beides",
+      "regeln": [
+        "Wer dran ist, tippt auf Start. Die Uhr läuft sichtbar los.",
+        "Nach drei Sekunden wird die Anzeige ausgeblendet – ab jetzt zählt nur das innere Gefühl.",
+        "Tippe auf Stopp, wenn du glaubst, dass genau zehn Sekunden vorbei sind.",
+        "Die App zeigt die Zeit und führt eine Rangliste. Dann ist die nächste Person dran."
+      ],
+      "trinkregeln": [
+        "Mehr als eine Sekunde daneben: 2 Schlücke.",
+        "Höchstens 0,3 Sekunden daneben: Du verteilst 3 Schlücke.",
+        "Genau 10,00: Alle anderen trinken 2 Schlücke.",
+        "Laut mitzählen ist verboten – wer erwischt wird, trinkt einen Schluck."
+      ]
+    },
+    {
+      "id": "daumensprint",
+      "name": "Daumen-Sprint",
+      "icon": "👆",
+      "kategorie": "handy",
+      "handy": "daumensprint",
+      "beschreibung": "Zehn Sekunden, ein Finger, so viele Taps wie möglich.",
+      "spieler": {
+        "min": 2,
+        "max": 20
+      },
+      "dauer": "5–15 Min.",
+      "material": [
+        "handy"
+      ],
+      "materialText": "Ein Handy.",
+      "sauflevel": 1,
+      "ort": "beides",
+      "regeln": [
+        "Wer dran ist, tippt auf das große Feld – damit startet die Zeit.",
+        "Zehn Sekunden lang so schnell wie möglich tippen. Nur ein Finger ist erlaubt.",
+        "Die App zählt mit und trägt das Ergebnis in die Rangliste ein.",
+        "Wenn alle dran waren, auf „Runde auswerten“ tippen."
+      ],
+      "trinkregeln": [
+        "Die Person mit den meisten Taps verteilt 2 Schlücke.",
+        "Die Person mit den wenigsten Taps trinkt 2 Schlücke.",
+        "Wer mit zwei Fingern erwischt wird, trinkt einen Schluck und muss nochmal."
+      ]
+    },
+    {
+      "id": "farbenfolge",
+      "name": "Farbenfolge",
+      "icon": "🟦",
+      "kategorie": "handy",
+      "handy": "farbenfolge",
+      "beschreibung": "Vier Farben, eine immer länger werdende Folge – wer sich vertippt, trinkt.",
+      "spieler": {
+        "min": 2,
+        "max": 12
+      },
+      "dauer": "10–20 Min.",
+      "material": [
+        "handy"
+      ],
+      "materialText": "Ein Handy mit Ton.",
+      "sauflevel": 1,
+      "ort": "beides",
+      "regeln": [
+        "Die App spielt eine Folge aus drei Farben mit Tönen vor.",
+        "Wer dran ist, tippt die Folge in der richtigen Reihenfolge nach.",
+        "Richtig? Dann kommt eine Farbe dazu, und das Handy geht an die nächste Person.",
+        "Wer sich vertippt, hat verloren. Die nächste Person startet mit einer neuen Folge."
+      ],
+      "trinkregeln": [
+        "Vertippt: einen Schluck pro drei Farben in der Folge (aufgerundet).",
+        "Wer eine Folge mit 10 oder mehr Farben schafft, verteilt 3 Schlücke.",
+        "Wer beim Vorspielen reinredet, trinkt einen Schluck."
+      ]
+    }
+  ]
+}

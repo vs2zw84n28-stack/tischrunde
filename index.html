@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Tischrunde – Spiele für die Runde</title>
+  <meta name="description" content="Über 80 Trinkspiele: Karten, Würfel, Party, Outdoor und Kneipe – mit Regeln, Fragekarten und Hilfsmitteln.">
+  <meta name="theme-color" content="#1f1833">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Tischrunde">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar" id="topbar">
+    <button class="topbar-back" id="backBtn" aria-label="Zurück" hidden>‹</button>
+    <a class="brand" href="#start" id="brand">
+      <img src="icons/icon.svg" alt="" width="34" height="34">
+      <span>Tischrunde</span>
+    </a>
+    <h1 class="topbar-title" id="topTitle" hidden></h1>
+    <button class="af-toggle" id="afToggle" aria-pressed="false" title="Alkoholfrei-Modus">
+      <span class="af-dot"></span><span class="af-label">Alkoholfrei</span>
+    </button>
+  </header>
+
+  <main id="view" tabindex="-1">
+    <div class="loading">Lade Spiele …</div>
+  </main>
+
+  <nav class="tabbar" id="tabbar">
+    <a href="#start" data-tab="home"><span class="ti">🏠</span><span>Start</span></a>
+    <a href="#spiele" data-tab="spiele"><span class="ti">🔎</span><span>Spiele</span></a>
+    <a href="#favoriten" data-tab="favoriten"><span class="ti">⭐</span><span>Favoriten</span></a>
+    <a href="#tools" data-tab="tools"><span class="ti">🧰</span><span>Tools</span></a>
+  </nav>
+
+  <div class="modal" id="modal" hidden></div>
+  <div class="toast" id="toast" hidden></div>
+
+  <script src="app.js"></script>
+  <script src="handy.js"></script>
+</body>
+</html>
