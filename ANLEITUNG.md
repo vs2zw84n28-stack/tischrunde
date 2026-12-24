@@ -89,7 +89,7 @@ Anführungszeichen. Kopiere den Inhalt der Datei auf https://jsonlint.com.
 Dort steht dann die Zeile mit dem Fehler.
 
 **Damit alle Handys die Änderung sicher bekommen:** In `sw.js` in Zeile 4 die Version
-hochzählen, z. B. `tischrunde-v3` → `tischrunde-v4`. Die App lädt neue Daten zwar ohnehin,
+hochzählen, z. B. `tischrunde-v4` → `tischrunde-v5`. Die App lädt neue Daten zwar ohnehin,
 sobald Internet da ist, aber so geht es sofort.
 
 ---
